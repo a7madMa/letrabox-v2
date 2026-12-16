@@ -8,7 +8,7 @@ require_once __DIR__ . '/config.php';
 if (ob_get_level()) ob_clean();
 
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: public, max-age=3600');
+header('Cache-Control: no-store');
 
 echo json_encode([
     'tmdb' => TMDB_API_KEY,
