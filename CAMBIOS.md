@@ -71,3 +71,18 @@ El repositorio original `a7madMa/letrabox` no se ha tocado. Esta versión parte 
 - **Portada de La Cadena:** las cadenas más largas, las más recientes y en las que participas.
 - **Sin cuenta** se puede ver la cadena. Al registrarte o iniciar sesión desde ella, la web te devuelve a la misma cadena (parámetro `?volver=` en el login y el registro, solo con páginas de esta web).
 - **Menú en el móvil:** ahora es una sola fila que se desliza de lado, y la página en la que estás queda centrada.
+
+## 🎯 Quinta ronda: el "Wordle del cine"
+- **🍿 Reto de estreno (los viernes):** cada viernes, la película del reto es una que se ha estrenado esa semana en los cines de España, según los datos de estrenos de TMDB para España. Sale un aviso de "Reto de estreno" y, al terminar, "¡Está en cines esta semana!". Si esa semana no hay ningún estreno con sinopsis, se usa una película normal.
+- **💼 Patrocinios del reto:** cualquier día puede llevar el cartel "El reto de hoy lo trae…" con el nombre de una marca, un enlace y un texto corto. Se gestiona con la tabla `reto_patrocinios` (ver abajo). El enlace lleva `rel="sponsored"`, como pide Google para los enlaces patrocinados.
+- **🏆 Ligas de amigos** (`html/ligas.php`): creas una liga y pasas el código o el enlace. Acertar al primer intento da 6 puntos, al segundo 5… al sexto 1, y fallar 0. Hay tres clasificaciones (hoy, esta semana y total) y cada lunes sale el campeón de la semana anterior. En "Hoy" se ve quién ha jugado y en cuántos intentos, pero no la respuesta. Desde el enlace se puede crear la cuenta y unirse directamente.
+- **📚 Archivo:** en la página del reto aparecen los días anteriores y se pueden jugar. No cuentan para la racha ni para las ligas (columna `archivo` en `reto_resultados`), así nadie hace trampa jugando a toro pasado. El resultado se comparte con la etiqueta "(archivo)".
+- **Tus ligas** aparecen también en la página del reto, con tu posición esta semana.
+
+### Cómo poner un patrocinador en un día
+En phpMyAdmin → pestaña SQL:
+```sql
+INSERT INTO reto_patrocinios (fecha, marca, enlace, texto)
+VALUES ('2027-01-08', 'Nombre de la distribuidora', 'https://su-web.com/estreno', 'En cines desde este viernes');
+```
+Para quitarlo: `DELETE FROM reto_patrocinios WHERE fecha = '2027-01-08';`

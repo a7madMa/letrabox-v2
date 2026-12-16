@@ -12,6 +12,7 @@
             <span class="hero-etiqueta">🎯 Reto diario</span>
             <h1>Cine a Ciegas <span id="reto-numero" class="reto-numero"></span></h1>
             <p>Una película al día, la misma para todos. Adivínala con la sinopsis: cada fallo te da una pista nueva. Tienes 6 intentos.</p>
+            <div id="reto-avisos" class="reto-avisos"></div>
         </header>
 
         <section class="reto-tablero" aria-live="polite">
@@ -35,6 +36,22 @@
         </section>
 
         <section id="reto-estadisticas" class="reto-estadisticas" hidden></section>
+
+        <section id="reto-ligas" class="reto-bloque">
+            <div class="reto-bloque-cabecera">
+                <h2>🏆 Tus ligas</h2>
+                <a href="ligas.php" class="reto-enlace">Crear o unirse →</a>
+            </div>
+            <div id="reto-ligas-lista"><p class="reto-suave">Compite con tus amigos: crea una liga y pasa el código por WhatsApp.</p></div>
+        </section>
+
+        <section class="reto-bloque">
+            <div class="reto-bloque-cabecera">
+                <h2>📚 Archivo</h2>
+                <span class="reto-suave">Juega los días que te perdiste (no cuentan para la racha ni las ligas)</span>
+            </div>
+            <div id="reto-archivo" class="reto-archivo"></div>
+        </section>
     </main>
 
     <?php include '../includes/footer.php'; ?>

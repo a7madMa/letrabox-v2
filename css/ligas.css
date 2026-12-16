@@ -1,0 +1,70 @@
+/* ===== LIGAS ===== */
+.ligas { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+.ligas [hidden] { display: none !important; }
+.ligas-cabecera { text-align: center; margin-bottom: 24px; }
+.ligas-cabecera h1 { font-size: clamp(2em, 5vw, 2.8em); margin: 10px 0; animation: none; }
+.ligas-cabecera p { color: var(--text-secondary); max-width: 600px; margin: 0 auto 14px; }
+.ligas-cabecera a, .ligas-panel a, .ligas-nota a { color: var(--color-secondary); }
+.ligas-codigo { color: var(--color-secondary); letter-spacing: 3px; }
+.ligas-acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.ligas-acciones .btn-hero { color: #fff; }
+.ligas-salir { background: none; border: none; color: var(--text-muted); text-decoration: underline; cursor: pointer; font-family: inherit; }
+
+.ligas-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; color: var(--text-secondary); }
+.ligas-panel h2 { font-size: 1.05em; margin: 0 0 12px; animation: none; text-shadow: none; text-align: left; color: var(--text-primary); }
+.ligas-panel input {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-color);
+  background: #141414; color: var(--text-primary); font-size: 1em; font-family: inherit; margin-bottom: 12px;
+}
+.ligas-panel input:focus { outline: none; border-color: var(--color-primary); }
+.ligas-formularios { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.ligas-formularios .btn-hero { width: 100%; justify-content: center; color: #fff; }
+
+.ligas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ligas-tarjeta {
+  display: flex; flex-direction: column; gap: 4px; text-decoration: none; padding: 16px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0, 120, 215, 0.2), rgba(0, 184, 255, 0.05)); border: 1px solid rgba(0, 184, 255, 0.35);
+  transition: transform 0.2s ease;
+}
+.ligas-tarjeta:hover { transform: translateY(-3px); }
+.ligas-tarjeta strong { color: var(--text-primary); font-size: 1.1em; }
+.ligas-tarjeta span { color: var(--text-secondary); font-size: 0.88em; }
+.ligas-posicion { color: var(--color-secondary) !important; }
+.ligas-suave { color: var(--text-muted); font-size: 0.9em; margin: 0 0 10px; }
+
+.ligas-campeon {
+  text-align: center; margin-bottom: 16px; padding: 12px; border-radius: 14px;
+  background: rgba(255, 193, 7, 0.12); border: 1px solid rgba(255, 193, 7, 0.45); color: #ffe082;
+}
+.ligas-pestanas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; justify-content: center; }
+.ligas-pestanas button {
+  background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; font-family: inherit; font-size: 0.92em;
+}
+.ligas-pestanas button.activa { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+.ligas-tabla { list-style: none; margin: 0; padding: 0; }
+.ligas-tabla li { display: flex; align-items: center; gap: 12px; padding: 12px 8px; border-bottom: 1px solid var(--border-color); }
+.ligas-tabla li:last-child { border-bottom: none; }
+.ligas-tabla li.yo { background: rgba(0, 120, 215, 0.12); border-radius: 10px; }
+.ligas-puesto { width: 34px; text-align: center; font-weight: 700; color: var(--text-primary); }
+.ligas-nombre { flex: 1; color: var(--text-primary); font-weight: 600; }
+.ligas-detalle { color: var(--text-muted); font-size: 0.85em; }
+.ligas-puntos { min-width: 64px; text-align: right; color: var(--color-secondary); font-weight: 800; }
+.ligas-resultado { font-size: 0.9em; }
+.ligas-resultado.acertado { color: #81c784; }
+.ligas-resultado.fallado { color: #e57373; }
+.ligas-resultado.pendiente { color: var(--text-muted); font-style: italic; }
+.ligas-nota { text-align: center; color: var(--text-muted); font-size: 0.85em; margin-top: 12px; }
+.ligas-error { text-align: center; color: #ff8a80; background: rgba(244, 67, 54, 0.12); border: 1px solid rgba(244, 67, 54, 0.4); border-radius: 10px; padding: 10px; }
+
+body.light-mode .ligas-panel, body.light-mode .ligas-pestanas button { background: #fff; }
+body.light-mode .ligas-panel input { background: #fff; color: #222; }
+body.light-mode .ligas-panel h2, body.light-mode .ligas-tarjeta strong, body.light-mode .ligas-nombre, body.light-mode .ligas-puesto { color: #222; }
+body.light-mode .ligas-campeon { color: #7a5a00; }
+body.light-mode .ligas-acciones .btn-hero--secundario { color: #0b2a4a; border-color: #0b2a4a; }
+
+@media (max-width: 600px) {
+  .ligas-formularios { grid-template-columns: 1fr; }
+  .ligas-detalle { display: none; }
+}

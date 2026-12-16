@@ -3,6 +3,7 @@
 // ============================================================
 (function () {
     const API = '../php/reto.php';
+    const FECHA = (new URLSearchParams(location.search).get('fecha') || '').match(/^\d{4}-\d{2}-\d{2}$/)?.[0] || '';
     let estado = null;
     let claveTMDB = '';
     let seleccion = null;          // { id, titulo } elegido en las sugerencias
@@ -21,13 +22,37 @@
             opciones.headers = { 'Content-Type': 'application/json' };
             opciones.body = JSON.stringify(cuerpo);
         }
-        const res = await fetch(`${API}?accion=${accion}`, opciones);
+        const conFecha = FECHA && accion !== 'estadisticas' && accion !== 'archivo' ? `&fecha=${FECHA}` : '';
+        const res = await fetch(`${API}?accion=${accion}${conFecha}`, opciones);
         return res.json();
     }
 
     // ── Pintar ──────────────────────────────────────────────
+    function fechaBonita(f) {
+        return new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    function pintarAvisos() {
+        const avisos = [];
+        if (estado.archivo) {
+            avisos.push(`<div class="reto-aviso reto-aviso--archivo">📚 Reto del archivo: ${esc(fechaBonita(estado.fecha))}. No cuenta para tu racha ni para las ligas. <a href="reto.php">Ir al reto de hoy →</a></div>`);
+        }
+        if (estado.estreno) {
+            avisos.push(`<div class="reto-aviso reto-aviso--estreno">🍿 <strong>Reto de estreno:</strong> es una película que se ha estrenado esta semana en los cines de España.</div>`);
+        }
+        if (estado.patrocinio) {
+            const p = estado.patrocinio;
+            const marca = p.enlace
+                ? `<a href="${esc(p.enlace)}" target="_blank" rel="sponsored noopener">${esc(p.marca)}</a>`
+                : `<strong>${esc(p.marca)}</strong>`;
+            avisos.push(`<div class="reto-aviso reto-aviso--patrocinio">El reto de hoy lo trae ${marca}${p.texto ? ` · ${esc(p.texto)}` : ''}</div>`);
+        }
+        $('reto-avisos').innerHTML = avisos.join('');
+    }
+
     function pintar() {
         $('reto-numero').textContent = `#${estado.numero}`;
+        pintarAvisos();
 
         // Casillas de intentos
         const casillas = [];
@@ -68,23 +93,29 @@
                 <div>
                     <p class="reto-titular">${titular}</p>
                     <p>La película era <a href="pelicula.html?id=${encodeURIComponent(s.id)}"><strong>${esc(s.titulo)}</strong> (${esc(s.anio)})</a></p>
+                    ${estado.estreno ? '<p class="reto-en-cines">🎟️ ¡Está en cines esta semana! Mira en la ficha dónde verla.</p>' : ''}
                     <div class="reto-acciones">
                         <button type="button" id="reto-compartir" class="btn-hero btn-hero--principal">📤 Compartir resultado</button>
                         <a class="btn-hero btn-hero--secundario" href="pelicula.html?id=${encodeURIComponent(s.id)}">Ver ficha</a>
                     </div>
-                    <p class="reto-siguiente">Siguiente reto en <strong id="reto-cuenta-atras">--:--:--</strong></p>
+                    ${estado.archivo
+                        ? '<p class="reto-siguiente"><a href="reto.php">Jugar el reto de hoy →</a></p>'
+                        : '<p class="reto-siguiente">Siguiente reto en <strong id="reto-cuenta-atras">--:--:--</strong></p>'}
                 </div>
             </div>`;
         $('reto-compartir').addEventListener('click', compartir);
-        iniciarCuentaAtras();
+        if (!estado.archivo) iniciarCuentaAtras();
         cargarEstadisticas();
+        cargarLigas();
+        cargarArchivo();
     }
 
     function textoParaCompartir() {
         const cuadros = estado.intentos.map(i => i.correcto ? '🟩' : (i.saltado ? '⬛' : '🟥')).join('');
         const marcador = estado.acertado ? `${estado.intentos.length}/${estado.max_intentos}` : `X/${estado.max_intentos}`;
-        const enlace = new URL('reto.php', window.location.href).href;
-        return `🎬 MOVIES DB · Cine a Ciegas #${estado.numero} ${marcador}\n${cuadros}\n${enlace}`;
+        const enlace = new URL(estado.archivo ? `reto.php?fecha=${estado.fecha}` : 'reto.php', window.location.href).href;
+        const extra = estado.archivo ? ' (archivo)' : (estado.estreno ? ' 🍿 Estreno' : '');
+        return `🎬 MOVIES DB · Cine a Ciegas #${estado.numero}${extra} ${marcador}\n${cuadros}\n${enlace}`;
     }
 
     async function compartir() {
@@ -146,6 +177,44 @@
                         <div class="reto-barra"><span>${n}</span><div style="width:${Math.max(6, v * 100 / maximo)}%">${v}</div></div>`).join('')}
                 </div>`;
         } catch (_) { /* sin estadísticas */ }
+    }
+
+    // ── Tus ligas ───────────────────────────────────────────
+    async function cargarLigas() {
+        const caja = $('reto-ligas-lista');
+        try {
+            const r = await fetch('../php/ligas.php?accion=mias', { credentials: 'same-origin' });
+            if (r.status === 401) {
+                caja.innerHTML = '<p class="reto-suave">Para competir en ligas con tus amigos <a href="login.html?volver=reto.php">inicia sesión</a>.</p>';
+                return;
+            }
+            const d = await r.json();
+            if (!d.success || !d.ligas.length) {
+                caja.innerHTML = '<p class="reto-suave">Aún no estás en ninguna liga. <a href="ligas.php">Crea una</a> y pasa el código a tus amigos.</p>';
+                return;
+            }
+            caja.innerHTML = `<ul class="reto-ligas">${d.ligas.map(l => `
+                <li><a href="ligas.php?c=${encodeURIComponent(l.codigo)}">
+                    <strong>${esc(l.nombre)}</strong>
+                    <span>${l.mi_posicion ? `Vas ${l.mi_posicion}º de ${l.miembros}` : `${l.miembros} miembros`}${l.lider ? ` · líder: ${esc(l.lider)}` : ''}</span>
+                </a></li>`).join('')}</ul>`;
+        } catch (_) { /* sin ligas */ }
+    }
+
+    // ── Archivo ─────────────────────────────────────────────
+    async function cargarArchivo() {
+        const caja = $('reto-archivo');
+        try {
+            const d = await (await fetch(`${API}?accion=archivo`, { credentials: 'same-origin' })).json();
+            if (!d.success || !d.retos.length) { caja.innerHTML = '<p class="reto-suave">Todavía no hay retos anteriores.</p>'; return; }
+            caja.innerHTML = d.retos.map(r => {
+                const res = r.resultado;
+                const icono = !res ? '▶' : (res.acertado ? `✓ ${res.intentos}/6` : '✗');
+                const clase = !res ? 'pendiente' : (res.acertado ? 'acertado' : 'fallado');
+                return `<a class="reto-dia reto-dia--${clase} ${r.fecha === FECHA ? 'actual' : ''}" href="reto.php?fecha=${r.fecha}" title="${esc(fechaBonita(r.fecha))}">
+                    <strong>#${r.numero}</strong>${r.estreno ? '<em>🍿</em>' : ''}<span>${icono}</span></a>`;
+            }).join('');
+        } catch (_) { caja.innerHTML = ''; }
     }
 
     // ── Buscador con sugerencias (TMDB) ─────────────────────
@@ -241,6 +310,7 @@
             if (!d.success) throw new Error(d.error);
             estado = d;
             pintar();
+            if (!estado.terminado) { cargarLigas(); cargarArchivo(); }
         } catch (e) {
             $('reto-pistas').innerHTML = `<div class="reto-cargando">No se pudo cargar el reto de hoy. Inténtalo en un rato.</div>`;
         }

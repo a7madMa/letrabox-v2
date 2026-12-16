@@ -15,6 +15,7 @@
             <h4>Navegación</h4>
             <ul>
                 <li><a href="reto.php">Reto diario</a></li>
+                <li><a href="ligas.php">Ligas del reto</a></li>
                 <li><a href="grupo.php">Ver en grupo</a></li>
                 <li><a href="cadena.php">La Cadena</a></li>
                 <li><a href="resumen.php">Tu año en cine</a></li>

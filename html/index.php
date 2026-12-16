@@ -24,7 +24,7 @@
       <a class="funcion" href="reto.php">
         <span class="funcion-icono">🎯</span>
         <strong>Reto diario</strong>
-        <span>Adivina la película del día con la sinopsis y comparte tu resultado.</span>
+        <span>Adivina la película del día, compite en ligas con tus amigos y comparte tu resultado.</span>
       </a>
       <a class="funcion" href="grupo.php">
         <span class="funcion-icono">👥</span>

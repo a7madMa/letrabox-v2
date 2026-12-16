@@ -112,6 +112,7 @@ CREATE TABLE IF NOT EXISTS reto_resultados (
     fecha DATE NOT NULL,
     intentos INT NOT NULL,
     acertado BOOLEAN NOT NULL,
+    archivo BOOLEAN NOT NULL DEFAULT FALSE,
     creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY unico_reto (usuario_id, fecha),
     CONSTRAINT fk_reto_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
@@ -172,4 +173,35 @@ CREATE TABLE IF NOT EXISTS cadena_eslabones (
     CONSTRAINT fk_eslabon_cadena FOREIGN KEY (cadena_id) REFERENCES cadenas(id) ON DELETE CASCADE,
     CONSTRAINT fk_eslabon_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ── Reto: patrocinios y ligas ──
+
+CREATE TABLE IF NOT EXISTS reto_patrocinios (
+    fecha DATE PRIMARY KEY,
+    marca VARCHAR(80) NOT NULL,
+    enlace VARCHAR(300) DEFAULT NULL,
+    texto VARCHAR(160) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ligas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo CHAR(6) NOT NULL UNIQUE,
+    nombre VARCHAR(60) NOT NULL,
+    creador_id INT NOT NULL,
+    creada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_liga_creador FOREIGN KEY (creador_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS liga_miembros (
+    liga_id INT NOT NULL,
+    usuario_id INT NOT NULL,
+    unido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (liga_id, usuario_id),
+    CONSTRAINT fk_miembro_liga FOREIGN KEY (liga_id) REFERENCES ligas(id) ON DELETE CASCADE,
+    CONSTRAINT fk_miembro_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Columna para los retos jugados desde el archivo (no cuentan para racha ni ligas)
+-- (php/tablas_nuevas.php la añade sola si falta)
+-- ALTER TABLE reto_resultados ADD COLUMN archivo BOOLEAN NOT NULL DEFAULT FALSE;
 

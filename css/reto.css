@@ -255,3 +255,50 @@ body.light-mode .reto-sugerencias li { color: #222; }
   .reto-formulario .btn-hero { flex: 1 1 45%; justify-content: center; }
   .reto-cifras { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── Avisos: archivo, estreno y patrocinio ── */
+.reto-avisos { display: flex; flex-direction: column; gap: 8px; max-width: 620px; margin: 16px auto 0; }
+.reto-aviso { border-radius: 12px; padding: 10px 14px; font-size: 0.92em; text-align: left; }
+.reto-aviso a { color: var(--color-secondary); }
+.reto-aviso--archivo { background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.4); color: #ffe082; }
+.reto-aviso--estreno { background: rgba(229, 57, 53, 0.12); border: 1px solid rgba(229, 57, 53, 0.45); color: #ffcdd2; }
+.reto-aviso--patrocinio { background: rgba(255, 255, 255, 0.05); border: 1px dashed var(--border-color); color: var(--text-secondary); text-align: center; }
+.reto-en-cines { color: #ffcdd2; margin: 4px 0 0; }
+
+/* ── Bloques de ligas y archivo ── */
+.reto-bloque {
+  margin-top: 24px; background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: 14px; padding: 18px 20px;
+}
+.reto-bloque-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.reto-bloque h2 { font-size: 1.1em; margin: 0; animation: none; text-shadow: none; text-align: left; color: var(--text-primary); }
+.reto-enlace, .reto-bloque a { color: var(--color-secondary); }
+.reto-suave { color: var(--text-muted); font-size: 0.9em; margin: 0; }
+
+.reto-ligas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.reto-ligas a {
+  display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding: 12px 14px;
+  border-radius: 12px; background: rgba(0, 120, 215, 0.1); border: 1px solid rgba(0, 184, 255, 0.3);
+}
+.reto-ligas strong { color: var(--text-primary); }
+.reto-ligas span { color: var(--text-secondary); font-size: 0.85em; }
+
+.reto-archivo { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.reto-dia {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 10px;
+  text-decoration: none; border: 1px solid var(--border-color); background: #181818; position: relative;
+}
+.reto-dia strong { color: var(--text-primary); }
+.reto-dia span { font-size: 0.8em; color: var(--text-muted); }
+.reto-dia em { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 0.8em; }
+.reto-dia--acertado { border-color: #4caf50; }
+.reto-dia--acertado span { color: #81c784; }
+.reto-dia--fallado { border-color: #f44336; }
+.reto-dia--fallado span { color: #e57373; }
+.reto-dia.actual { box-shadow: 0 0 0 2px var(--color-primary); }
+.reto-dia:hover { border-color: var(--color-primary); }
+
+body.light-mode .reto-bloque, body.light-mode .reto-dia { background: #fff; }
+body.light-mode .reto-bloque h2, body.light-mode .reto-ligas strong, body.light-mode .reto-dia strong { color: #222; }
+body.light-mode .reto-aviso--archivo { color: #7a5a00; }
+body.light-mode .reto-aviso--estreno { color: #8e1b18; }

@@ -10,6 +10,7 @@ $paginas = [
     'html/tendencias.php?tipo=trending' => '0.7',
     'html/tendencias.php?tipo=popular'  => '0.7',
     'html/reto.php'                   => '0.9',
+    'html/ligas.php'                  => '0.7',
     'html/grupo.php'                  => '0.9',
     'html/cadena.php'                 => '0.9',
     'html/importar.php'               => '0.6',
