@@ -74,6 +74,12 @@
 - **Validación de subida de archivos** (tipo y tamaño, en cliente y servidor)
 - **Prevención de XSS** en el cliente mediante `escapeHTML`
 - **Verificación de sesión** al inicio de cada endpoint privado
+- **Cookies de sesión seguras** (`HttpOnly`, `SameSite=Lax`, `Secure` con HTTPS) y regeneración del ID al iniciar sesión
+- **Protección CSRF** comprobando el origen de las peticiones que modifican datos
+- **Escape de HTML** en reseñas, títulos y nombres de usuario (prevención de XSS almacenado)
+- **Validación real de imágenes** en la subida de avatar (tipo MIME, tamaño máximo 2 MB) y sin ejecución de PHP en la carpeta de avatares
+- **Claves y contraseñas fuera del código** (`php/config.local.php`, no se sube a GitHub)
+- **Errores internos ocultos** al usuario (se guardan en el log del servidor)
 
 ### ⚖️ **Páginas Legales e Informativas**
 - **Política de privacidad** (RGPD)
@@ -117,50 +123,43 @@
 ## 📥 Instalación y Uso
 
 ### **Requisitos Previos**
-- XAMPP / MAMP / LAMP con PHP 7+ y MySQL
-- Navegador web moderno
+- PHP 8.0 o superior con las extensiones `mysqli`, `curl`, `mbstring` y `gd`/`fileinfo`
+- MySQL 5.7+ o MariaDB 10.3+
+- Apache (o XAMPP / MAMP / LAMP en local)
 - Conexión a internet (para las APIs)
 
-### **Pasos de Instalación**
+### **Instalación en local**
 
 1. **Clona el repositorio**
    ```bash
-   git clone https://github.com/tuusuario/movies-db.git
+   git clone https://github.com/a7madMa/letrabox-v2.git
    ```
 
-2. **Configura la base de datos**
-   - Abre phpMyAdmin
-   - Ejecuta `php/crear_bd.php` para crear la base de datos y las tablas base
-   - Ejecuta `php/crear_tablas_perfil.php` para usuarios, seguidores y logros
-   - Ejecuta `php/crear_tabla_reviews.php` para la tabla de reseñas
-   - Ejecuta `php/crear_tablas_juego.php` para las tablas del mini juego
+2. **Crea la base de datos**
+   - En phpMyAdmin crea una base de datos `movies_db` (cotejamiento `utf8mb4_general_ci`)
+   - Pestaña **Importar** → selecciona `database.sql` → Continuar
+   - (Los scripts antiguos de la carpeta `config/` siguen ahí, pero ya no hacen falta)
 
-3. **Configura la conexión**
+3. **Configura las claves**
+   - Copia `php/config.example.php` como `php/config.local.php`
+   - Rellena los datos de MySQL, las API keys (TMDb, OMDb, YouTube) y el SMTP de Brevo
+   - `config.local.php` está en `.gitignore`: **nunca se sube a GitHub**
 
-   Edita `php/conexion.php` con tus datos de MySQL:
-   ```php
-   $host = "localhost";
-   $user = "root";
-   $password = "";
-   $database = "movies_db";
-   ```
-
-4. **Configura las API Keys**
-   - Obtén una API Key en [TMDb](https://www.themoviedb.org/)
-   - Obtén una API Key en [OMDb](https://www.omdbapi.com/)
-   - Obtén una API Key en [YouTube Data API v3](https://developers.google.com/youtube/v3)
-   - Reemplaza las claves en los archivos correspondientes
-
-5. **Configura el envío de correos (PHPMailer + Brevo)**
-   - Crea una cuenta en [Brevo](https://www.brevo.com/) y obtén tus credenciales SMTP
-   - Configura host, puerto, usuario y clave SMTP en el archivo de envío de correo
-   - Necesario para la recuperación de contraseña y el formulario de contacto
-
-6. **Inicia el servidor**
+4. **Abre la web**
    - Coloca el proyecto en `htdocs` (XAMPP) o equivalente
-   - Accede vía `http://localhost/movies-db/html/index.php`
+   - Entra en `http://localhost/letrabox-v2/` (redirige sola a `html/index.php`)
 
----
+### **Despliegue en el servidor (producción)**
+
+1. Sube todos los archivos por FTP (o `git pull` si el hosting lo permite), **excepto**:
+   - `php/config.local.php` de tu ordenador (en el servidor tiene que tener los datos del servidor)
+   - `assets/avatares/` (ahí están las fotos que ya han subido los usuarios: no las sobrescribas)
+2. En el servidor crea `php/config.local.php` a partir de `php/config.example.php` con los datos reales y `APP_DEBUG` en `false`.
+3. Si la base de datos ya existe, importa igualmente `database.sql`: solo crea las tablas que falten (por ejemplo `watchlist`), no borra nada.
+4. Comprueba que la carpeta `assets/avatares/` tiene permisos de escritura (755).
+5. Prueba: registro, login, salir, añadir a favoritos, watchlist, reseña, subir avatar, recuperar contraseña y formulario de contacto.
+
+> El archivo `.htaccess` de la raíz bloquea el acceso desde el navegador a los archivos de configuración, `vendor/`, `config/` y `php/verificar/`, y añade cabeceras de seguridad.
 
 ## 📁 Estructura del Proyecto
 
