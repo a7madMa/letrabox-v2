@@ -13,6 +13,7 @@
 
 - **🎯 Reto diario "Cine a Ciegas"**: una película al día, la misma para todos, y un resultado para compartir.
 - **👥 Ver en grupo**: salas con enlace para votar desde el móvil y encontrar la película que os guste a todos.
+- **🔗 La Cadena**: una recomendación que pasa de persona en persona; cada una puntúa la anterior y añade la siguiente.
 - **📅 Tu año en cine**: estadísticas gratis todo el año e imagen para stories.
 - **🔄 Importar desde Letterboxd** y **exportar** tus datos en CSV.
 - **🇪🇸 Dónde ver en España**, con plataformas gratuitas incluidas.

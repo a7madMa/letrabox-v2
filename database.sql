@@ -143,3 +143,33 @@ CREATE TABLE IF NOT EXISTS sala_votos (
     CONSTRAINT fk_voto_participante FOREIGN KEY (participante_id) REFERENCES sala_participantes(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- ── La Cadena ──
+
+CREATE TABLE IF NOT EXISTS cadenas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo CHAR(8) NOT NULL UNIQUE,
+    titulo VARCHAR(120) NOT NULL,
+    creador_id INT NOT NULL,
+    creada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    actualizada TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_cadena_creador FOREIGN KEY (creador_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS cadena_eslabones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cadena_id INT NOT NULL,
+    posicion INT NOT NULL,
+    usuario_id INT NOT NULL,
+    tmdb_id INT NOT NULL,
+    titulo VARCHAR(255) NOT NULL,
+    anio VARCHAR(4) DEFAULT '',
+    poster VARCHAR(500) DEFAULT NULL,
+    mensaje VARCHAR(220) NOT NULL DEFAULT '',
+    nota_anterior TINYINT NULL,
+    creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unica_posicion (cadena_id, posicion),
+    UNIQUE KEY unica_pelicula (cadena_id, tmdb_id),
+    CONSTRAINT fk_eslabon_cadena FOREIGN KEY (cadena_id) REFERENCES cadenas(id) ON DELETE CASCADE,
+    CONSTRAINT fk_eslabon_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+

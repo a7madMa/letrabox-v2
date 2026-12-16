@@ -327,3 +327,41 @@ body.light-mode .porque-rejilla strong { color: #222; }
   .porque-rejilla { grid-template-columns: 1fr; }
   .porque { padding: 0 16px; }
 }
+
+/* Portada: 5 funciones */
+.funciones { grid-template-columns: repeat(5, 1fr); }
+.funcion--nueva { border-color: rgba(0, 184, 255, 0.5); }
+.funcion strong em {
+  font-style: normal;
+  font-size: 0.7em;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+@media (max-width: 1200px) { .funciones { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px) { .funciones { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .funciones { grid-template-columns: 1fr; } }
+
+/* ── Menú en el móvil: una sola fila que se desliza de lado ── */
+@media (max-width: 768px) {
+  .nav-menu {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 8px 12px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-menu li {
+    flex: 0 0 auto;
+  }
+}

@@ -16,6 +16,7 @@
             <ul>
                 <li><a href="reto.php">Reto diario</a></li>
                 <li><a href="grupo.php">Ver en grupo</a></li>
+                <li><a href="cadena.php">La Cadena</a></li>
                 <li><a href="resumen.php">Tu año en cine</a></li>
                 <li><a href="importar.php">Importar de Letterboxd</a></li>
                 <li><a href="miniJuego.php">Mini juego</a></li>

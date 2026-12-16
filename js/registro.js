@@ -38,8 +38,10 @@ document.getElementById('register-form').addEventListener('submit', async (e) =>
             localStorage.setItem('usuario', JSON.stringify(data.usuario));
 
             setTimeout(() => {
-
-                window.location.replace('index.php');
+                // Si venía de otra página (por ejemplo una cadena), vuelve allí
+                const v = new URLSearchParams(location.search).get('volver') || '';
+                const valida = /^[a-zA-Z0-9_\-]+\.(php|html)(\?[a-zA-Z0-9_=&%\-]*)?$/.test(v);
+                window.location.replace(valida ? v : 'index.php');
             }, 1500);
         } else {
             messageDiv.className = 'message error';

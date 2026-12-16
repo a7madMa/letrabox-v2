@@ -31,6 +31,11 @@
         <strong>Ver en grupo</strong>
         <span>Manda un enlace, votad desde el móvil y que gane la que os guste a todos.</span>
       </a>
+      <a class="funcion funcion--nueva" href="cadena.php">
+        <span class="funcion-icono">🔗</span>
+        <strong>La Cadena <em>Nuevo</em></strong>
+        <span>Una peli pasa de persona en persona y cada uno añade la siguiente.</span>
+      </a>
       <a class="funcion" href="resumen.php">
         <span class="funcion-icono">📅</span>
         <strong>Tu año en cine</strong>

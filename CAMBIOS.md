@@ -64,3 +64,10 @@ El repositorio original `a7madMa/letrabox` no se ha tocado. Esta versión parte 
 - **Perfil:** botones a "Mi año en cine" e "Importar / exportar".
 - **Arreglo:** si una película estaba en favoritos o en "Por ver", ya se puede añadir a la colección (antes decía "ya la tienes").
 - Las tablas nuevas se crean solas (`php/tablas_nuevas.php`), así que no hace falta reimportar la base de datos. También están en `database.sql`.
+
+## 🔗 Cuarta ronda: La Cadena
+- **La Cadena** (`html/cadena.php`): una recomendación que va pasando de persona en persona. Empiezas con una película y una frase y mandas el enlace. Quien lo recibe la ve, le pone nota del 1 al 10 y **añade la siguiente película**, y así sucesivamente. La página enseña el recorrido entero: quién añadió cada película, qué nota le dio a la anterior, cuántas personas han participado y la nota media.
+- **Reglas** para que la cadena viaje de verdad: cada persona solo puede añadir una película por cadena, no se puede añadir dos veces seguidas, no se repiten películas, y el título y el póster salen de TMDB (nadie se los puede inventar). Si dos personas añaden a la vez, una recibe un aviso para recargar.
+- **Portada de La Cadena:** las cadenas más largas, las más recientes y en las que participas.
+- **Sin cuenta** se puede ver la cadena. Al registrarte o iniciar sesión desde ella, la web te devuelve a la misma cadena (parámetro `?volver=` en el login y el registro, solo con páginas de esta web).
+- **Menú en el móvil:** ahora es una sola fila que se desliza de lado, y la página en la que estás queda centrada.

@@ -34,6 +34,7 @@
             <li><a href="top250.php" class="nav-link">⭐ Top 250</a></li>
             <li><a href="reto.php" class="nav-link">🎯 Reto diario</a></li>
             <li><a href="grupo.php" class="nav-link">👥 Ver en grupo</a></li>
+            <li><a href="cadena.php" class="nav-link">🔗 La Cadena</a></li>
             <li><a href="favoritos.php" class="nav-link">❤️ Favoritos</a></li>
             <li><a href="watchlist.php" class="nav-link">⏰ Por ver</a></li>
             <li><a href="perfil.php" class="nav-link">👤 Perfil</a></li>
@@ -50,6 +51,10 @@
         document.querySelectorAll('.nav-link').forEach(link => {
             if (link.getAttribute('href') === current) {
                 link.classList.add('active');
+                const menu = link.closest('.nav-menu');
+                if (menu && menu.scrollWidth > menu.clientWidth) {
+                    menu.scrollLeft = link.offsetLeft - menu.clientWidth / 2 + link.offsetWidth / 2;
+                }
             }
         });
     });

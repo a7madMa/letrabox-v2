@@ -18,7 +18,7 @@
         <div class="login-section">
             <h1>MOVIES DB</h1>
 
-            <button class="create-account-btn" onclick="window.location.href='registro.html'">
+            <button class="create-account-btn" onclick="window.location.href='registro.html' + location.search">
                 Crear una cuenta
             </button>
 
@@ -95,6 +95,12 @@
     </div>
 
     <script>
+
+// Página a la que volver después de iniciar sesión (solo páginas de esta web)
+function paginaDeVuelta() {
+    const v = new URLSearchParams(location.search).get('volver') || '';
+    return /^[a-zA-Z0-9_\-]+\.(php|html)(\?[a-zA-Z0-9_=&%\-]*)?$/.test(v) ? v : 'index.php';
+}
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -129,7 +135,7 @@
                     localStorage.setItem('usuario', JSON.stringify(data.usuario));
 
                     setTimeout(() => {
-                        window.location.href = 'index.php';
+                        window.location.href = paginaDeVuelta();
                     }, 1500);
                 } else {
                     messageDiv.className = 'message error';

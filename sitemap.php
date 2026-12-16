@@ -11,6 +11,7 @@ $paginas = [
     'html/tendencias.php?tipo=popular'  => '0.7',
     'html/reto.php'                   => '0.9',
     'html/grupo.php'                  => '0.9',
+    'html/cadena.php'                 => '0.9',
     'html/importar.php'               => '0.6',
     'html/miniJuego.php'              => '0.5',
     'html/registro.html'              => '0.5',

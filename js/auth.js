@@ -91,7 +91,7 @@ document.getElementById('login')?.addEventListener('submit', async (e) => {
         if (data.success) {
             localStorage.setItem('usuario', JSON.stringify(data.usuario));
             actualizarUISegunLogin(data.usuario);
-            window.location.href = 'index.php';
+            window.location.href = (typeof paginaDeVuelta === 'function') ? paginaDeVuelta() : 'index.php';
         } else {
             messageDiv.textContent = '❌ ' + data.error;
         }
