@@ -1,6 +1,6 @@
 <?php
 require_once 'conexion.php';
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 $tipo       = $_GET['tipo']       ?? 'seguidores';
 $usuario_id = intval($_GET['usuario_id'] ?? usuarioActual() ?? 0);
@@ -38,7 +38,7 @@ try {
     echo json_encode(['success' => true, 'usuarios' => $usuarios, 'total' => count($usuarios)]);
 
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+    echo json_encode(['success' => false, 'error' => errorInterno($e)]);
 }
 
 $conn->close();

@@ -86,7 +86,7 @@ async function buscarAutocompleteCompleto(query) {
                 const year   = peli.release_date ? peli.release_date.substring(0, 4) : 'N/A';
                 const poster = peli.poster_path
                     ? `https://image.tmdb.org/t/p/w92${peli.poster_path}`
-                    : 'https://via.placeholder.com/92x138';
+                    : '../assets/img/sin-poster.svg';
                 html += `
                     <div onclick="window.location.href='pelicula.html?id=${peli.id}'"
                          style="display:flex;align-items:center;gap:10px;padding:8px 15px;cursor:pointer;border-bottom:1px solid #333;background:#1a1a1a;"
@@ -106,7 +106,7 @@ async function buscarAutocompleteCompleto(query) {
                 const knownFor     = person.known_for_department || 'Artista';
                 const profile      = person.profile_path
                     ? `https://image.tmdb.org/t/p/w92${person.profile_path}`
-                    : 'https://via.placeholder.com/92x92';
+                    : '../assets/img/sin-foto.svg';
                 const knownForText = person.known_for?.slice(0, 2).map(i => i.title || i.name).join(', ') || '';
                 html += `
                     <div onclick="window.location.href='persona.html?id=${person.id}'"

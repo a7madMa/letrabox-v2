@@ -1,6 +1,6 @@
 <?php
 
-require_once 'conexion.php';
+require_once __DIR__ . '/../conexion.php';
 
 echo "<h2>🔍 Verificando tabla 'reviews'</h2>";
 

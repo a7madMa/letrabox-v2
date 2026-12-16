@@ -1,7 +1,7 @@
 <?php
 
 require_once 'conexion.php';
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 $usuario_id = intval($_GET['usuario_id'] ?? 0);
 $username   = trim($_GET['username'] ?? '');
@@ -101,7 +101,7 @@ try {
     ]);
 
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+    echo json_encode(['success' => false, 'error' => errorInterno($e)]);
 }
 
 $conn->close();

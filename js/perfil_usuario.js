@@ -67,7 +67,7 @@ function renderizarPerfil(data) {
                     <img id="profile-avatar-img"
                          src="${avatarSrc}"
                          alt="${escapeHTML(usuario.nombre_usuario)}"
-                         onerror="this.src='https://via.placeholder.com/150x150?text=Usuario'">
+                         onerror="this.src='../assets/img/sin-foto.svg'">
                 </div>
             </div>
 
@@ -136,11 +136,11 @@ function renderizarPerfil(data) {
 
 function tarjetaPelicula(peli) {
     const url    = `pelicula.html?id=${peli.tmdb_id}`;
-    const poster = peli.poster || 'https://via.placeholder.com/200x300';
+    const poster = peli.poster || '../assets/img/sin-poster.svg';
     return `
         <div class="movie-card" onclick="window.location.href='${url}'" style="cursor:pointer;">
             <img src="${poster}" alt="${escapeHTML(peli.titulo)}"
-                 onerror="this.src='https://via.placeholder.com/200x300'">
+                 onerror="this.src='../assets/img/sin-poster.svg'">
             <div class="info">
                 <h4>${escapeHTML(peli.titulo)}</h4>
             </div>

@@ -41,7 +41,7 @@ if (addMovieForm) {
         const movieData = await fetchMovieData(titulo);
         const posterUrl = (movieData?.Poster && movieData.Poster !== "N/A")
             ? movieData.Poster
-            : "https://via.placeholder.com/300x450?text=Sin+Portada";
+            : "../assets/img/sin-poster.svg";
 
         const response = await fetch("../php/guardar_pelicula.php", {
             method: "POST",
@@ -65,7 +65,7 @@ if (addMovieForm) {
 function displayMovie(movie) {
     const movieDiv  = document.createElement("div");
     movieDiv.classList.add("movie");
-    const poster    = movie.poster || movie.posterUrl || "https://via.placeholder.com/300x450";
+    const poster    = movie.poster || movie.posterUrl || "../assets/img/sin-poster.svg";
 
     movieDiv.innerHTML = `
         <img src="${poster}" alt="Portada de ${movie.titulo}" class="movie-poster">
@@ -90,7 +90,7 @@ function displayMovie(movie) {
                 const response = await fetch("../php/peliculas/eliminar_pelicula.php", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ titulo: movie.titulo })
+                    body: JSON.stringify({ id: movie.id, tmdb_id: movie.tmdb_id, titulo: movie.titulo })
                 });
                 const result = await response.json();
                 if (result.success) {

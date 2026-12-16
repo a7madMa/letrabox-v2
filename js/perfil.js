@@ -199,8 +199,8 @@ function mostrarPerfil(data) {
     if (avatarImg) {
         avatarImg.src = usuario.avatar
             ? `../assets/${usuario.avatar}`
-            : 'https://via.placeholder.com/150x150?text=Usuario';
-        avatarImg.onerror = () => { avatarImg.src = 'https://via.placeholder.com/150x150?text=Usuario'; };
+            : '../assets/img/sin-foto.svg';
+        avatarImg.onerror = () => { avatarImg.src = '../assets/img/sin-foto.svg'; };
     }
 
     document.getElementById('stat-peliculas').textContent  = stats.peliculas  || '0';
@@ -239,9 +239,9 @@ function generarHTMLTarjeta(peli, tipo = 'pelicula') {
 
     return `
         <div class="movie-card" onclick="window.location.href='${url}'" style="cursor:pointer;">
-            <img src="${peli.poster || peli.poster_url || 'https://via.placeholder.com/200x300'}"
+            <img src="${peli.poster || peli.poster_url || '../assets/img/sin-poster.svg'}"
                  alt="${escapeHTML(peli.titulo)}"
-                 onerror="this.src='https://via.placeholder.com/200x300'">
+                 onerror="this.src='../assets/img/sin-poster.svg'">
             <div class="info">
                 <h4>${escapeHTML(peli.titulo)}</h4>
                 <p class="comentario" style="color:#aaa;font-size:12px;margin-top:8px;font-style:${real ? 'normal' : 'italic'}">

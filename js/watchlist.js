@@ -1,3 +1,10 @@
+// Escapa texto antes de meterlo en innerHTML (evita XSS)
+function escapeHTML(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 async function cargarWatchlist() {
     const grid = document.getElementById('watchlist-grid');
     const countSpan = document.getElementById('watchlist-count');
@@ -17,18 +24,18 @@ async function cargarWatchlist() {
         }
         if (countSpan) countSpan.textContent = watchlist.length;
         grid.innerHTML = watchlist.map(peli => {
-            const poster = peli.poster || peli.poster_url || 'https://via.placeholder.com/300x450';
+            const poster = escapeHTML(peli.poster || peli.poster_url) || '../assets/img/sin-poster.svg';
             const fecha = peli.fecha_agregado ? new Date(peli.fecha_agregado).toLocaleDateString() : 'Recientemente';
-            const movieId = peli.tmdb_id;
+            const movieId = parseInt(peli.tmdb_id, 10) || 0;
             return `
                 <div class="watchlist-item" onclick="if(${movieId}){ window.location.href='pelicula.html?id=${movieId}' } else { showToast('ID de película no encontrado', 'error') }">
-                    <img src="${poster}" alt="${peli.titulo}">
+                    <img src="${poster}" alt="${escapeHTML(peli.titulo)}">
                     <div class="watchlist-info">
-                        <h3>${peli.titulo}</h3>
+                        <h3>${escapeHTML(peli.titulo)}</h3>
                         <div class="date">Añadida: ${fecha}</div>
                     </div>
                     <div class="watchlist-actions">
-                        <button class="watchlist-btn" onclick="event.stopPropagation(); confirmarEliminar(${movieId}, '${peli.titulo}', this)">✕</button>
+                        <button class="watchlist-btn" onclick="event.stopPropagation(); confirmarEliminar(${movieId}, ${escapeHTML(JSON.stringify(peli.titulo))}, this)">✕</button>
                     </div>
                 </div>
             `;

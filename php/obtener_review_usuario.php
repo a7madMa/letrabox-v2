@@ -1,7 +1,7 @@
 <?php
 
 require_once 'conexion.php';
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 if (!estaLogueado()) {
     echo json_encode(['success' => false, 'error' => 'No autorizado']);
@@ -53,7 +53,7 @@ try {
     ]);
 
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+    echo json_encode(['success' => false, 'error' => errorInterno($e)]);
 }
 
 $conn->close();

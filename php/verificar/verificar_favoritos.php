@@ -1,23 +1,17 @@
 <?php
+require_once __DIR__ . '/../conexion.php';
+header('Content-Type: application/json; charset=utf-8');
 
-require_once 'conexion.php';
+$pelicula_id = intval($_GET['id'] ?? 0);
+$usuario_id  = usuarioActual();
 
-header('Content-Type: application/json');
-
-
-$pelicula_id = $_GET['id'] ?? 0;
-
-if ($pelicula_id) {
-    $stmt = $conn->prepare("SELECT id FROM favoritos WHERE pelicula_id = ?");
-    $stmt->bind_param("i", $pelicula_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $esFavorito = $result->num_rows > 0;
-
-    echo json_encode(['esFavorito' => $esFavorito]);
-} else {
-    echo json_encode(['esFavorito' => false]);
+if (!$pelicula_id || !$usuario_id) {
+    responderJSON(['esFavorito' => false]);
 }
 
+$stmt = $conn->prepare("SELECT id FROM favoritos WHERE pelicula_id = ? AND usuario_id = ?");
+$stmt->bind_param("ii", $pelicula_id, $usuario_id);
+$stmt->execute();
+echo json_encode(['esFavorito' => $stmt->get_result()->num_rows > 0]);
+
 $conn->close();
-?>

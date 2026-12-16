@@ -45,7 +45,7 @@ function crearItemsCarrusel(peliculas) {
     return peliculas.map(peli => {
         const poster = peli.poster_path
             ? `https://image.tmdb.org/t/p/w500${peli.poster_path}`
-            : 'https://via.placeholder.com/500x750';
+            : '../assets/img/sin-poster.svg';
         const rating = peli.vote_average ? peli.vote_average.toFixed(1) : 'N/A';
         const year   = peli.release_date ? peli.release_date.substring(0, 4) : 'N/A';
         return `

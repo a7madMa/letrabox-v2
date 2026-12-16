@@ -1,0 +1,10 @@
+# En esta carpeta solo hay imágenes: nunca se ejecuta PHP ni scripts
+<FilesMatch "\.(php|phtml|phar|php\d|pl|py|cgi|sh|htm|html|svg)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>

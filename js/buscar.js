@@ -64,7 +64,7 @@ async function buscarAutocompleteCompleto(query) {
                 const year = peli.release_date ? peli.release_date.substring(0, 4) : 'Año desconocido';
                 const poster = peli.poster_path
                     ? `https://image.tmdb.org/t/p/w92${peli.poster_path}`
-                    : 'https://via.placeholder.com/36x54?text=N/A';
+                    : '../assets/img/sin-poster.svg';
                 html += `
                     <div class="autocomplete-item" onclick="seleccionarPelicula('${peli.title.replace(/'/g, "\\'")}', '${peli.id}')">
                         <img src="${poster}" alt="${peli.title}">
@@ -84,7 +84,7 @@ async function buscarAutocompleteCompleto(query) {
                 const knownFor = person.known_for_department || 'Actor/Actriz';
                 const profile = person.profile_path
                     ? `https://image.tmdb.org/t/p/w92${person.profile_path}`
-                    : 'https://via.placeholder.com/38x38?text=?';
+                    : '../assets/img/sin-foto.svg';
                 const movies = person.known_for ? person.known_for.slice(0, 2).map(m => m.title).join(', ') : '';
                 html += `
                     <div class="autocomplete-item person" onclick="seleccionarPersona('${person.name.replace(/'/g, "\\'")}', '${person.id}')">
@@ -160,7 +160,7 @@ async function buscarConFiltros() {
             moviesGrid.innerHTML = data.results.map(peli => {
                 const poster = peli.poster_path
                     ? `https://image.tmdb.org/t/p/w500${peli.poster_path}`
-                    : 'https://via.placeholder.com/500x750?text=Sin+imagen';
+                    : '../assets/img/sin-poster.svg';
                 const year   = peli.release_date ? peli.release_date.substring(0, 4) : 'N/A';
                 const rating = peli.vote_average ? peli.vote_average.toFixed(1) : 'N/A';
                 return `

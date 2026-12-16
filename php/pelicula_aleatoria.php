@@ -1,30 +1,25 @@
 <?php
-require_once 'conexion.php';
-header('Content-Type: application/json');
+// Devuelve una película al azar (botón "NO SÉ QUÉ VER")
+require_once __DIR__ . '/seguridad.php';
+header('Content-Type: application/json; charset=utf-8');
 
-$TMDB_API_KEY = TMDB_API_KEY;
-
-$opciones = ['popular', 'top_rated', 'upcoming'];
+$opciones  = ['popular', 'top_rated', 'upcoming'];
 $categoria = $opciones[array_rand($opciones)];
 
-$url = "https://api.themoviedb.org/3/movie/{$categoria}?api_key={$TMDB_API_KEY}&language=es&page=" . rand(1, 5);
+$data = peticionHTTP("https://api.themoviedb.org/3/movie/{$categoria}?api_key=" . TMDB_API_KEY . "&language=es&page=" . rand(1, 5));
 
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, $url);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-$response = curl_exec($ch);
-curl_close($ch);
-
-$data = json_decode($response, true);
-
-if (isset($data['results']) && count($data['results']) > 0) {
-    $pelicula = $data['results'][array_rand($data['results'])];
-    echo json_encode([
-        'success' => true,
-        'id'      => $pelicula['id'],
-        'titulo'  => $pelicula['title']
-    ]);
-} else {
-    echo json_encode(['success' => false]);
+if (empty($data['results'])) {
+    responderJSON(['success' => false]);
 }
+
+$p = $data['results'][array_rand($data['results'])];
+
+echo json_encode([
+    'success'  => true,
+    'id'       => $p['id'],
+    'titulo'   => $p['title'] ?? '',
+    'year'     => substr($p['release_date'] ?? '', 0, 4) ?: 'N/A',
+    'poster'   => !empty($p['poster_path']) ? 'https://image.tmdb.org/t/p/w500' . $p['poster_path'] : POSTER_POR_DEFECTO,
+    'rating'   => isset($p['vote_average']) ? number_format($p['vote_average'], 1) : 'N/A',
+    'sinopsis' => $p['overview'] ?: 'Sinopsis no disponible'
+]);

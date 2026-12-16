@@ -1,3 +1,10 @@
+// Escapa texto antes de meterlo en innerHTML (evita XSS)
+function escapeHTML(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 // pelicula.js
 
 let API_KEY      = '';
@@ -49,7 +56,7 @@ async function cargarDesdeTMDB(movieId) {
 
         let id_local = null;
         try {
-            const check = await (await fetch(`../php/buscar_pelicula_por_tmdb.php?tmdb_id=${movieId}`)).json();
+            const check = await (await fetch(`../php/peliculas/buscar_pelicula_por_tmdb.php?tmdb_id=${movieId}`)).json();
             if (check.exists) id_local = check.id;
         } catch (_) {}
 
@@ -77,7 +84,7 @@ async function cargarDesdeTMDB(movieId) {
         if (tmdbData.credits?.cast) {
             castList = tmdbData.credits.cast.slice(0, 12).map(a => ({
                 id: a.id, name: a.name, character: a.character,
-                photo: a.profile_path ? `https://image.tmdb.org/t/p/w185${a.profile_path}` : 'https://via.placeholder.com/150x200'
+                photo: a.profile_path ? `https://image.tmdb.org/t/p/w185${a.profile_path}` : '../assets/img/sin-foto.svg'
             }));
         }
 
@@ -85,7 +92,7 @@ async function cargarDesdeTMDB(movieId) {
             id: tmdbData.id, id_local,
             titulo: tmdbData.title,
             year: tmdbData.release_date ? tmdbData.release_date.substring(0, 4) : 'N/A',
-            poster: tmdbData.poster_path ? `https://image.tmdb.org/t/p/w500${tmdbData.poster_path}` : 'https://via.placeholder.com/500x750',
+            poster: tmdbData.poster_path ? `https://image.tmdb.org/t/p/w500${tmdbData.poster_path}` : '../assets/img/sin-poster.svg',
             rating: tmdbData.vote_average ? tmdbData.vote_average.toFixed(1) : 'N/A',
             votos: tmdbData.vote_count ? tmdbData.vote_count.toLocaleString() : 'N/A',
             duracion: tmdbData.runtime ? tmdbData.runtime + ' min' : 'N/A',
@@ -117,7 +124,7 @@ async function cargarDesdeIMDb(imdbId) {
                 if (creditsData.cast) {
                     castList = creditsData.cast.slice(0, 12).map(a => ({
                         id: a.id, name: a.name, character: a.character,
-                        photo: a.profile_path ? `https://image.tmdb.org/t/p/w185${a.profile_path}` : 'https://via.placeholder.com/150x200'
+                        photo: a.profile_path ? `https://image.tmdb.org/t/p/w185${a.profile_path}` : '../assets/img/sin-foto.svg'
                     }));
                 }
             }
@@ -126,7 +133,7 @@ async function cargarDesdeIMDb(imdbId) {
         mostrarDetalles({
             id: imdbId,
             titulo: omdbData.Title, year: omdbData.Year,
-            poster: omdbData.Poster !== 'N/A' ? omdbData.Poster : 'https://via.placeholder.com/500x750',
+            poster: omdbData.Poster !== 'N/A' ? omdbData.Poster : '../assets/img/sin-poster.svg',
             rating: omdbData.imdbRating !== 'N/A' ? omdbData.imdbRating : 'N/A',
             votos: omdbData.imdbVotes !== 'N/A' ? omdbData.imdbVotes : 'N/A',
             duracion: omdbData.Runtime !== 'N/A' ? omdbData.Runtime : 'N/A',
@@ -221,15 +228,15 @@ async function cargarReviews(peliculaId, pagina = 1) {
             return `
                 <div class="review-card${isOwn ? ' review-card--own' : ''}">
                     <div class="review-card-header">
-                        <img src="${avatarSrc}" alt="${review.nombre_usuario}" class="review-card-avatar"
+                        <img src="${escapeHTML(avatarSrc)}" alt="${escapeHTML(review.nombre_usuario)}" class="review-card-avatar"
                              onerror="this.src='https://ui-avatars.com/api/?name=U&background=0078d7&color=fff&size=80'">
                         <div class="review-card-meta">
                             <div class="review-card-user">
                                 ${isOwn
-                                    ? `<span>${review.nombre_usuario}</span>`
-                                    : `<a href="perfil_usuario.php?id=${review.usuario_id}"
+                                    ? `<span>${escapeHTML(review.nombre_usuario)}</span>`
+                                    : `<a href="perfil_usuario.php?id=${parseInt(review.usuario_id, 10)}"
                                            style="color:var(--color-primary);text-decoration:none;font-weight:600;"
-                                           onclick="event.stopPropagation();">${review.nombre_usuario}</a>`
+                                           onclick="event.stopPropagation();">${escapeHTML(review.nombre_usuario)}</a>`
                                 }
                                 ${isOwn ? '<span class="review-badge-own">Tu reseña</span>' : ''}
                             </div>
@@ -238,10 +245,10 @@ async function cargarReviews(peliculaId, pagina = 1) {
                             </div>
                         </div>
                         <div class="review-card-score" style="color:${scoreColor}">
-                            ${review.puntuacion}<span>/10</span>
+                            ${parseInt(review.puntuacion, 10)}<span>/10</span>
                         </div>
                     </div>
-                    <div class="review-card-body">${review.comentario}</div>
+                    <div class="review-card-body">${escapeHTML(review.comentario)}</div>
                     ${isOwn ? `
                         <div class="review-card-actions">
                             <button class="btn-edit-review" onclick="mostrarFormularioReview(${peliculaId}, true)">✏️ Editar reseña</button>
@@ -461,21 +468,21 @@ function mostrarDetalles(pelicula) {
                 ${pelicula.providers.flatrate.length ? `<h3 style="color:#ffc107;margin-bottom:15px;">📱 Suscripción</h3>
                     <div class="providers-grid">${pelicula.providers.flatrate.map(p => `
                         <div class="provider-card" onclick="window.open('${pelicula.providers.link}','_blank')">
-                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='https://via.placeholder.com/60x60?text=Logo'">
+                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='../assets/img/sin-poster.svg'">
                             <div class="provider-name">${p.provider_name}</div>
                             <div class="provider-type">Suscripción</div>
                         </div>`).join('')}</div>` : ''}
                 ${pelicula.providers.rent.length ? `<h3 style="color:#ffc107;margin:25px 0 15px;">💶 Alquilar</h3>
                     <div class="providers-grid">${pelicula.providers.rent.map(p => `
                         <div class="provider-card" onclick="window.open('${pelicula.providers.link}','_blank')">
-                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='https://via.placeholder.com/60x60?text=Logo'">
+                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='../assets/img/sin-poster.svg'">
                             <div class="provider-name">${p.provider_name}</div>
                             <div class="provider-type">Alquiler</div>
                         </div>`).join('')}</div>` : ''}
                 ${pelicula.providers.buy.length ? `<h3 style="color:#ffc107;margin:25px 0 15px;">💰 Comprar</h3>
                     <div class="providers-grid">${pelicula.providers.buy.map(p => `
                         <div class="provider-card" onclick="window.open('${pelicula.providers.link}','_blank')">
-                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='https://via.placeholder.com/60x60?text=Logo'">
+                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='../assets/img/sin-poster.svg'">
                             <div class="provider-name">${p.provider_name}</div>
                             <div class="provider-type">Compra</div>
                         </div>`).join('')}</div>` : ''}

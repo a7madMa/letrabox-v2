@@ -1,31 +1,25 @@
 <?php
 require_once 'conexion.php';
-header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST');
-header('Access-Control-Allow-Headers: Content-Type');
+header('Content-Type: application/json; charset=utf-8');
 
 if (!estaLogueado()) {
-    echo json_encode(['success' => false, 'error' => 'Sesión no iniciada']);
-    exit;
+    responderJSON(['success' => false, 'error' => 'Sesión no iniciada'], 401);
 }
 
 $usuario_id = usuarioActual();
-$data = json_decode(file_get_contents('php://input'), true);
+$data = leerJSON();
 
-$tmdb_id = $data['id']       ?? null;
-$titulo  = trim($data['titulo']   ?? '');
-$poster  = $data['posterUrl'] ?? '';
-$accion  = $data['accion']   ?? 'agregar';
+$tmdb_id = intval($data['id'] ?? 0);
+$titulo  = limpiarTexto($data['titulo'] ?? '', 255);
+$poster  = limpiarPoster($data['posterUrl'] ?? '');
+$accion  = ($data['accion'] ?? 'agregar') === 'quitar' ? 'quitar' : 'agregar';
 
-if (!$tmdb_id || !$titulo) {
-    echo json_encode(['success' => false, 'error' => 'Faltan datos (ID o Título)']);
-    exit;
+if (!$tmdb_id || ($accion === 'agregar' && $titulo === '')) {
+    responderJSON(['success' => false, 'error' => 'Faltan datos (ID o Título)']);
 }
 
 try {
     // PASO 1: Buscar la película por tmdb_id (de cualquier usuario)
-    // Usamos LIMIT 1 para coger la primera que exista y evitar duplicados
     $stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ? LIMIT 1");
     $stmt->bind_param("i", $tmdb_id);
     $stmt->execute();
@@ -42,13 +36,11 @@ try {
         $stmt->execute();
         $pelicula_id_interno = $conn->insert_id;
     } else {
-        echo json_encode(['success' => false, 'error' => 'Película no encontrada']);
-        exit;
+        responderJSON(['success' => false, 'error' => 'Película no encontrada']);
     }
 
     // PASO 2: Agregar o quitar de favoritos
     if ($accion === 'agregar') {
-        // Comprobar si ya está en favoritos de este usuario
         $stmt = $conn->prepare("SELECT id FROM favoritos WHERE usuario_id = ? AND pelicula_id = ?");
         $stmt->bind_param("ii", $usuario_id, $pelicula_id_interno);
         $stmt->execute();
@@ -61,23 +53,15 @@ try {
         } else {
             echo json_encode(['success' => true, 'message' => 'Ya está en tus favoritos']);
         }
-
-    } elseif ($accion === 'quitar') {
+    } else {
         $stmt = $conn->prepare("DELETE FROM favoritos WHERE usuario_id = ? AND pelicula_id = ?");
         $stmt->bind_param("ii", $usuario_id, $pelicula_id_interno);
-        $stmt->execute()
-            ? json_encode(['success' => true,  'message' => 'Eliminado de favoritos'])
-            : json_encode(['success' => false, 'error'   => 'Error al eliminar']);
-        echo $stmt->affected_rows >= 0
-            ? json_encode(['success' => true,  'message' => 'Eliminado de favoritos'])
-            : json_encode(['success' => false, 'error'   => 'Error al eliminar']);
+        $stmt->execute();
+        echo json_encode(['success' => true, 'message' => 'Eliminado de favoritos']);
     }
 
-    $stmt->close();
-
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+    echo json_encode(['success' => false, 'error' => errorInterno($e)]);
 }
 
 $conn->close();
-?>

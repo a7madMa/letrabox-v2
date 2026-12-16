@@ -2,68 +2,53 @@
 
 require_once 'conexion.php';
 
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 if (!estaLogueado()) {
-    echo json_encode(['success' => false, 'error' => 'Debes iniciar sesión']);
-    exit;
+    responderJSON(['success' => false, 'error' => 'Debes iniciar sesión'], 401);
 }
 
 $usuario_id = usuarioActual();
 
 try {
-    $input = file_get_contents('php://input');
-    $data = json_decode($input, true);
-
+    $data = leerJSON();
     if (!$data) {
-        throw new Exception('Datos no válidos');
+        throw new InvalidArgumentException('Datos no válidos');
     }
 
-    $titulo = trim($data['titulo']);
-    $puntuacion = $data['puntuacion'] ?? 0;
-    $comentario = trim($data['comentario'] ?? '');
-    $poster = $data['posterUrl'] ?? 'https://via.placeholder.com/300x450?text=Sin+Portada';
-    
-  
-    $tmdb_id = $data['id'] ?? $data['tmdb_id'] ?? null;
+    $titulo     = limpiarTexto($data['titulo'] ?? '', 255);
+    $puntuacion = max(0, min(10, intval($data['puntuacion'] ?? 0)));
+    $comentario = limpiarTexto($data['comentario'] ?? '', 2000);
+    $poster     = limpiarPoster($data['posterUrl'] ?? '');
+    $tmdb_id    = intval($data['id'] ?? $data['tmdb_id'] ?? 0);
 
     if (!$tmdb_id) {
-        throw new Exception('El ID de la película es obligatorio para evitar duplicados');
+        throw new InvalidArgumentException('El ID de la película es obligatorio para evitar duplicados');
+    }
+    if ($titulo === '') {
+        throw new InvalidArgumentException('Falta el título de la película');
     }
 
-    // 1. Verificar si este usuario YA tiene esta película específicamente
+    // 1. Verificar si este usuario YA tiene esta película
     $stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ? AND usuario_id = ?");
     $stmt->bind_param("ii", $tmdb_id, $usuario_id);
     $stmt->execute();
-    $result = $stmt->get_result();
 
-    if ($result->num_rows > 0) {
-        echo json_encode([
-            'success' => false,
-            'error' => 'Ya tienes esta película en tu colección'
-        ]);
-        exit;
+    if ($stmt->get_result()->num_rows > 0) {
+        responderJSON(['success' => false, 'error' => 'Ya tienes esta película en tu colección']);
     }
 
-    // 2. Insertar la película (siempre con tmdb_id)
+    // 2. Insertar la película
     $stmt = $conn->prepare("INSERT INTO peliculas (titulo, puntuacion, comentario, poster, usuario_id, tmdb_id) VALUES (?, ?, ?, ?, ?, ?)");
     $stmt->bind_param("sissii", $titulo, $puntuacion, $comentario, $poster, $usuario_id, $tmdb_id);
+    $stmt->execute();
 
-    if ($stmt->execute()) {
-        echo json_encode([
-            'success' => true,
-            'message' => 'Película añadida a tu colección'
-        ]);
-    } else {
-        throw new Exception('Error al guardar en la base de datos');
-    }
+    echo json_encode(['success' => true, 'message' => 'Película añadida a tu colección']);
 
+} catch (InvalidArgumentException $e) {
+    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
 } catch (Exception $e) {
-    echo json_encode([
-        'success' => false,
-        'error' => $e->getMessage()
-    ]);
+    echo json_encode(['success' => false, 'error' => errorInterno($e, 'Error al guardar en la base de datos')]);
 }
 
 $conn->close();
-?>

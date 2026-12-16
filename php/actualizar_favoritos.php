@@ -1,7 +1,7 @@
 <?php
 
 require_once 'conexion.php';
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 if (!estaLogueado()) {
     echo json_encode(['success' => false, 'error' => 'Debes iniciar sesión']);

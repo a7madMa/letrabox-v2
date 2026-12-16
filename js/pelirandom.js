@@ -31,7 +31,7 @@ async function mostrarSorpresa() {
                     id: data.id,
                     titulo: detalleData.title,
                     year: detalleData.release_date ? detalleData.release_date.substring(0, 4) : 'N/A',
-                    poster: detalleData.poster_path ? `https://image.tmdb.org/t/p/w500${detalleData.poster_path}` : 'https://via.placeholder.com/300x450',
+                    poster: detalleData.poster_path ? `https://image.tmdb.org/t/p/w500${detalleData.poster_path}` : '../assets/img/sin-poster.svg',
                     rating: detalleData.vote_average ? detalleData.vote_average.toFixed(1) : 'N/A',
                     sinopsis: detalleData.overview || 'Sinopsis no disponible'
                 };

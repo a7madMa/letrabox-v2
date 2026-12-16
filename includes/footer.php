@@ -7,9 +7,8 @@
             <p class="footer-tagline">Tu base de datos personal de películas. Guarda, organiza y descubre nuevas
                 películas.</p>
             <div class="footer-social">
-                <a href="#" title="Twitter">𝕏</a>
-                <a href="#" title="Instagram">◎</a>
-                <a href="#" title="Discord">⌘</a>
+                <a href="https://github.com/a7madMa" target="_blank" rel="noopener" title="Código en GitHub">&lt;/&gt;</a>
+                <a href="contacto.php" title="Contacto">✉</a>
             </div>
         </div>
         <div class="footer-col">

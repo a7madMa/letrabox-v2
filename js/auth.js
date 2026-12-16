@@ -1,3 +1,10 @@
+// Escapa texto antes de meterlo en innerHTML (evita XSS)
+function escapeHTML(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 // Función para actualizar la interfaz
 function actualizarUISegunLogin(usuario = null) {
     const notLoggedIn = document.getElementById('not-logged-in');
@@ -10,7 +17,7 @@ function actualizarUISegunLogin(usuario = null) {
         if (loggedIn) {
             loggedIn.style.display = 'flex';
             if (userInfo) {
-              userInfo.innerHTML = `<a href="perfil.php" style="color: white; text-decoration: none; background: #0078d7; padding: 5px 15px; border-radius: 4px; display: inline-block;">👤 ${usuario.nombre_usuario}</a>`;
+              userInfo.innerHTML = `<a href="perfil.php" style="color: white; text-decoration: none; background: #0078d7; padding: 5px 15px; border-radius: 4px; display: inline-block;">👤 ${escapeHTML(usuario.nombre_usuario)}</a>`;
             }
         }
     } else {
@@ -28,7 +35,7 @@ document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
     localStorage.removeItem('usuario');
     actualizarUISegunLogin(null);
     try {
-        await fetch('../php/auth.php?action=logout', { credentials: 'include' });
+        await fetch('../php/auth.php?action=logout', { method: 'POST', credentials: 'include' });
     } catch (error) {
         console.error('Error al cerrar sesión:', error);
     }

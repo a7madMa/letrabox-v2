@@ -5,13 +5,10 @@
             <a href="index.php" class="logo">🎬 MOVIES DB</a>
         </div>
 
-        <div class="search-box">
-            <input type="text" id="search-bar" placeholder="Buscar películas...">
-            <button type="button"
-                onclick="window.location.href='buscar.php?q='+document.getElementById('search-bar').value">
-                🔍 Buscar
-            </button>
-        </div>
+        <form class="search-box" action="buscar.php" method="get" role="search">
+            <input type="text" id="search-bar" name="q" placeholder="Buscar películas..." aria-label="Buscar películas">
+            <button type="submit">🔍 Buscar</button>
+        </form>
 
         <div class="user-menu">
             <button id="toggle-mode-btn" class="mode-btn" title="Modo oscuro/claro">🌙</button>
@@ -19,7 +16,7 @@
                 <div id="user-info">
                     <a href="perfil.php">👤 <span id="user-name-display">Mi Perfil</span></a>
                 </div>
-                <a href="#" id="logout-btn" class="logout-btn">🚪 Salir</a>
+                <a href="../php/logout.php" id="logout-btn" class="logout-btn">🚪 Salir</a>
             </div>
             <div id="not-logged-in" style="display: flex; gap: 10px;">
                 <a href="login.html" class="login-btn">🔑 Iniciar sesión</a>

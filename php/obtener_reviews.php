@@ -1,7 +1,7 @@
 <?php
 
 require_once 'conexion.php';
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 $id_recibido = intval($_GET['pelicula_id'] ?? 0);
 $pagina      = max(1, intval($_GET['pagina'] ?? 1));
@@ -15,8 +15,8 @@ if (!$id_recibido) {
 
 try {
     // Resolver ID local
-    $stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ? OR id = ? LIMIT 1");
-    $stmt->bind_param("ii", $id_recibido, $id_recibido);
+    $stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ? OR id = ? ORDER BY (tmdb_id = ?) DESC, id LIMIT 1");
+    $stmt->bind_param("iii", $id_recibido, $id_recibido, $id_recibido);
     $stmt->execute();
     $pelicula = $stmt->get_result()->fetch_assoc();
 
@@ -38,7 +38,7 @@ try {
 
     // Reseñas de esta página
     $stmt = $conn->prepare("
-        SELECT r.*, u.nombre_usuario, u.avatar
+        SELECT r.id, r.pelicula_id, r.usuario_id, r.puntuacion, r.comentario, r.fecha, u.nombre_usuario, u.avatar
         FROM reviews r
         JOIN usuarios u ON r.usuario_id = u.id
         WHERE r.pelicula_id = ?
@@ -64,7 +64,7 @@ try {
     ]);
 
 } catch (Exception $e) {
-    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+    echo json_encode(['success' => false, 'error' => errorInterno($e)]);
 }
 
 $conn->close();

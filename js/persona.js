@@ -42,7 +42,7 @@ function mostrarPersona(persona, creditos) {
 
     const profileImage = persona.profile_path
         ? `https://image.tmdb.org/t/p/w500${persona.profile_path}`
-        : 'https://via.placeholder.com/500x750?text=Sin+Imagen';
+        : '../assets/img/sin-foto.svg';
 
     const birthDate = persona.birthday ? new Date(persona.birthday).toLocaleDateString('es-ES') : 'Desconocida';
     const deathDate = persona.deathday ? new Date(persona.deathday).toLocaleDateString('es-ES') : null;
@@ -120,7 +120,7 @@ function mostrarPersona(persona, creditos) {
         return `
                     <div class="movie-card" onclick="window.location.href='pelicula.html?id=${peli.id}'">
                         <img src="${poster}" alt="${peli.title || peli.name}"
-                             onerror="this.src='https://via.placeholder.com/500x750'">
+                             onerror="this.src='../assets/img/sin-poster.svg'">
                         <div class="movie-info">
                             <h3>${peli.title || peli.name}</h3>
                             ${character ? `<div class="character" style="color:var(--text-muted);font-size:0.8em;font-style:italic;">${character}</div>` : ''}

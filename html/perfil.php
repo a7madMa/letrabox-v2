@@ -11,7 +11,7 @@
             <div class="profile-header">
                 <div class="profile-avatar">
                     <div class="avatar-wrapper" id="avatar-wrapper">
-                        <img id="profile-avatar-img" src="https://via.placeholder.com/150x150?text=Usuario" alt="Avatar">
+                        <img id="profile-avatar-img" src="../assets/img/sin-foto.svg" alt="Avatar">
                         <div class="avatar-overlay">
                             <button class="avatar-overlay-btn" id="view-avatar-btn" title="Ver foto">🔍</button>
                             <button class="avatar-overlay-btn" id="change-avatar-btn" title="Cambiar foto">📷</button>

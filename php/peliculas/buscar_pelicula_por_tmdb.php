@@ -1,30 +1,20 @@
 <?php
 
-require_once 'conexion.php';
+require_once __DIR__ . '/../conexion.php';
 
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
-$tmdb_id = $_GET['tmdb_id'] ?? 0;
+$tmdb_id = intval($_GET['tmdb_id'] ?? 0);
 
 if (!$tmdb_id) {
-    echo json_encode(['exists' => false]);
-    exit;
+    responderJSON(['exists' => false]);
 }
 
-$stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ?");
+$stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ? ORDER BY id LIMIT 1");
 $stmt->bind_param("i", $tmdb_id);
 $stmt->execute();
-$result = $stmt->get_result();
+$row = $stmt->get_result()->fetch_assoc();
 
-if ($result->num_rows > 0) {
-    $row = $result->fetch_assoc();
-    echo json_encode([
-        'exists' => true,
-        'id' => $row['id']
-    ]);
-} else {
-    echo json_encode(['exists' => false]);
-}
+echo json_encode($row ? ['exists' => true, 'id' => $row['id']] : ['exists' => false]);
 
 $conn->close();
-?>

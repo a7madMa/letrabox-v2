@@ -1,3 +1,10 @@
+// Escapa texto antes de meterlo en innerHTML (evita XSS)
+function escapeHTML(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 console.log('favoritos.js cargado');
 
 async function cargarPaginaFavoritos() {
@@ -36,20 +43,20 @@ async function cargarPaginaFavoritos() {
         }
 
         contenedor.innerHTML = favoritos.map(peli => {
-            const poster = peli.poster || 'https://via.placeholder.com/300x450';
-            const movieId = peli.tmdb_id;
+            const poster = escapeHTML(peli.poster) || '../assets/img/sin-poster.svg';
+            const movieId = parseInt(peli.tmdb_id, 10);
 
             if (!movieId || movieId == 0) return '';
 
             return `
                 <div class="watchlist-item" onclick="if(${movieId}){ window.location.href='pelicula.html?id=${movieId}' } else { showToast('ID no encontrado', 'error') }">
-                    <img src="${poster}" alt="${peli.titulo}">
+                    <img src="${poster}" alt="${escapeHTML(peli.titulo)}">
                     <div class="watchlist-info">
-                        <h3>${peli.titulo}</h3>
-                        <div class="date">⭐ ${peli.puntuacion || 0}/10</div>
+                        <h3>${escapeHTML(peli.titulo)}</h3>
+                        <div class="date">⭐ ${parseInt(peli.puntuacion, 10) || 0}/10</div>
                     </div>
                     <div class="watchlist-actions">
-                        <button class="watchlist-btn" onclick="event.stopPropagation(); confirmarQuitarFavorito(${movieId}, '${peli.titulo.replace(/'/g, "\\'")}', this)">✕</button>
+                        <button class="watchlist-btn" onclick="event.stopPropagation(); confirmarQuitarFavorito(${movieId}, ${escapeHTML(JSON.stringify(peli.titulo))}, this)">✕</button>
                     </div>
                 </div>
             `;

@@ -1,8 +1,8 @@
 <?php
 
-require_once CONFIG_PATH . '/conexion.php';
+require_once __DIR__ . '/conexion.php';
 
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 if (!estaLogueado()) {
     echo json_encode(['success' => false, 'error' => 'No autorizado']);

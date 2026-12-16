@@ -3,7 +3,9 @@
 // CONFIGURACIÓN DE CORREO PARA CONTACTO
 // ============================================
 
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/seguridad.php';
+
+comprobarMismoOrigen();
 
 $destinatario = MAIL_TO;
 
@@ -29,7 +31,7 @@ if (!empty($_POST['website_url'])) {
 $nombre = trim($_POST['name'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $asunto = trim($_POST['subject'] ?? '');
-$mensaje = trim($_POST['message'] ?? '');
+$mensaje = mb_substr(trim($_POST['message'] ?? ''), 0, 5000);
 
 // Validaciones
 if (empty($nombre) || empty($email) || empty($asunto) || empty($mensaje)) {

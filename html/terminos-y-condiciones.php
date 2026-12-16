@@ -103,7 +103,7 @@
                 <div id="privacidad" class="terms-section">
                     <h2><span class="icon">🔒</span> 5. Privacidad y Protección de Datos</h2>
                     <p>Nos tomamos muy en serio tu privacidad. Recopilamos y procesamos tus datos personales conforme a
-                        nuestra <a href="privacidad.php">Política de Privacidad</a>. Al usar MOVIES DB, consientes dicha
+                        nuestra <a href="politica-privacidad.php">Política de Privacidad</a>. Al usar MOVIES DB, consientes dicha
                         recopilación y uso.</p>
                     <ul>
                         <li><strong>Datos recopilados:</strong> Nombre, email, películas guardadas, valoraciones.</li>
