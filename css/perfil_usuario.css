@@ -1,0 +1,112 @@
+/* ============================================
+   ESTILOS PARA EL PERFIL DEL USUARIO
+   ============================================ */
+
+/* Botón seguir / siguiendo */
+.btn-seguir, .btn-siguiendo {
+    padding: 9px 24px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+    align-self: flex-start;
+}
+
+.btn-seguir {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-seguir:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,120,215,0.4);
+}
+
+.btn-siguiendo {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+.btn-siguiendo:hover {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+    background: rgba(244,67,54,0.06);
+}
+
+/* Fila nombre + botón alineados */
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.profile-name-row h2 {
+    margin: 0;
+}
+
+/* Pestañas */
+.profile-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 28px 0 20px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0;
+}
+
+.profile-tabs .tab-btn {
+    padding: 10px 24px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: -2px;
+}
+
+.profile-tabs .tab-btn:hover {
+    color: var(--color-primary);
+}
+
+.profile-tabs .tab-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Grid de películas */
+.profile-tab-content h3 {
+    color: var(--color-primary);
+    font-size: 1.1em;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+/* No items */
+.no-items {
+    color: var(--text-muted);
+    padding: 40px 0;
+    text-align: center;
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .profile-name-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .btn-seguir, .btn-siguiendo {
+        width: 100%;
+        text-align: center;
+    }
+}

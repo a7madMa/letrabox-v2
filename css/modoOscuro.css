@@ -1,0 +1,157 @@
+/* ============================================
+   MODO OSCURO/CLARO - VARIABLES Y ESTILOS
+   ============================================ */
+
+/* === VARIABLES POR DEFECTO (MODO OSCURO) === */
+:root {
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #ddd;
+    --text-muted: #888;
+    --border-color: #333;
+    --accent-color: #0078d7;
+    --accent-hover: #005fb8;
+    --accent-gradient: linear-gradient(to right, #0078d7, #00b8ff);
+    --header-gradient: linear-gradient(to right, #000000, #1a1a1a);
+    --card-bg: #1a1a1a;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --input-bg: #2a2a2a;
+}
+
+/* Aplica las variables al body */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Clase para modo claro - sobreescribe las variables */
+body.light-mode {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f0f0f0;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --border-color: #dddddd;
+    --accent-color: #0078d7;
+    --accent-hover: #005fb8;
+    --accent-gradient: linear-gradient(to right, #0078d7, #00b8ff);
+    --header-gradient: linear-gradient(to right, #ffffff, #f0f0f0);
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --input-bg: #ffffff;
+}
+
+
+.main-header {
+    background: var(--header-gradient) !important;
+}
+
+.main-nav {
+    background: var(--bg-secondary) !important;
+}
+
+.search-box input {
+    background: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.movie,
+.carousel-item,
+.movie-card,
+.profile-header,
+.profile-edit-section {
+    background: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+.movie h3,
+.carousel-item-info h3,
+.profile-info h2 {
+    color: var(--accent-color) !important;
+}
+
+.movie p,
+.movie-info p {
+    color: var(--text-secondary) !important;
+}
+
+.user-info a {
+    background: var(--accent-gradient) !important;
+}
+
+.logout-btn {
+    border-color: var(--color-danger) !important;
+    color: var(--color-danger) !important;
+}
+
+/* === DROPDOWN DEL USUARIO === */
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: var(--bg-secondary);
+    min-width: 180px;
+    box-shadow: 0 8px 16px var(--shadow);
+    border-radius: 8px;
+    z-index: 1001;
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-content a {
+    color: var(--text-primary);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9em;
+    transition: background 0.3s ease;
+}
+
+.dropdown-content a:hover {
+    background: var(--accent-color);
+}
+
+.dropdown-content hr {
+    border: 1px solid var(--border-color);
+    margin: 5px 0;
+}
+
+#user-info-dropdown {
+    padding: 12px 16px;
+    font-weight: bold;
+    color: var(--accent-color);
+    display: block;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* === FOOTER === */
+.main-footer {
+    background: var(--bg-secondary) !important;
+    border-top-color: var(--border-color) !important;
+}
+
+/* === ANIMACIONES === */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

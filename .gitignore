@@ -1,0 +1,20 @@
+# Configuración con claves (NUNCA subir)
+php/config.local.php
+.env
+
+# Dependencias de Composer (se instalan con "composer install")
+# Se dejan dentro del repo para que el despliegue por FTP sea sencillo.
+# vendor/
+
+# Avatares que suben los usuarios
+assets/avatares/*
+!assets/avatares/.htaccess
+!assets/avatares/.gitkeep
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.log

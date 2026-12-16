@@ -1,0 +1,46 @@
+/* =====  ESTILOS EXTRA PARA FAVORITOS ===== */
+.favorites-header {
+  text-align: center;
+  margin: 30px auto;
+  padding: 40px 20px;
+  max-width: 1400px;
+  background: linear-gradient(135deg, #000428, #004e92);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.favorites-header h2 {
+  color: white;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#favorite-movie-list .btn-quitar {
+  background: linear-gradient(to right, #f44336, #d32f2f);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85em;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#favorite-movie-list .btn-quitar:hover {
+  background: linear-gradient(to right, #d32f2f, #b71c1c);
+  transform: scale(1.02);
+}
+
+.no-favoritos {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+  background: #1a1a1a;
+  border-radius: 15px;
+  border: 2px dashed #333;
+  grid-column: 1 / -1;
+}

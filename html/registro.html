@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta - MOVIES DB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/registro.css">
+</head>
+
+<body>
+    <div class="register-container">
+        <h1>MOVIES DB</h1>
+        <p class="subtitle">Crear una nueva cuenta</p>
+
+        <form id="register-form">
+            <div class="form-group">
+                <input type="text" id="username" placeholder="Nombre de usuario" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Contraseña (mínimo 6 caracteres)" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="confirm-password" placeholder="Confirmar contraseña" required>
+            </div>
+
+            <button type="submit" class="register-btn">Crear cuenta</button>
+
+            <div class="login-link">
+                ¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a>
+            </div>
+
+            <div id="register-message" class="message"></div>
+        </form>
+    </div>
+
+    <script src="../js/registro.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+/* ============================================
+   ESTILOS EXCLUSIVOS PARA PÁGINA DE BÚSQUEDA
+   ============================================ */
+
+.search-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.search-header {
+    margin-bottom: 30px;
+}
+
+.search-header h1 {
+    font-size: 2em;
+    color: var(--color-primary);
+}
+
+.search-header p {
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+.results-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.movie-result {
+    display: flex;
+    gap: 20px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.movie-result:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 120, 215, 0.3);
+}
+
+.movie-poster {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.movie-info {
+    flex: 1;
+}
+
+.movie-info h2 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.movie-info .year {
+    color: var(--text-muted);
+    margin-left: 10px;
+    font-weight: normal;
+}
+
+.movie-info .rating {
+    color: var(--color-warning);
+    margin-bottom: 10px;
+}
+
+.movie-info .director,
+.movie-info .actors {
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+.movie-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-add,
+.btn-fav {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.btn-add {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-fav {
+    background: transparent;
+    border: 1px solid var(--color-danger);
+    color: var(--color-danger);
+}
+
+.btn-fav:hover {
+    background: var(--color-danger);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .movie-result {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .movie-actions {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - MOVIES DB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/login.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Lado izquierdo - Login -->
+        <div class="login-section">
+            <h1>MOVIES DB</h1>
+
+            <button class="create-account-btn" onclick="window.location.href='registro.html'">
+                Crear una cuenta
+            </button>
+
+            <div class="divider">o</div>
+
+            <div class="signin-form">
+                <h2>Iniciar sesión</h2>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Contraseña" required>
+                    </div>
+
+                    <button type="submit" class="signin-btn">Iniciar sesión</button>
+
+                    <div class="forgot-password">
+                        <a href="olvido.html">¿Olvidaste tu contraseña?</a>
+                    </div>
+                </form>
+
+                <div id="login-message" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Lado derecho - Beneficios -->
+        <div class="benefits-section">
+            <h2>Es mucho mejor cuando inicias sesión</h2>
+
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-content">
+                        <h3>Recomendaciones personalizadas</h3>
+                        <p>Títulos a la medida de tus gustos.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📋</div>
+                    <div class="benefit-content">
+                        <h3>Mi lista</h3>
+                        <p>Haz un seguimiento de tus futuras visitas y recibe recordatorios.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">⭐</div>
+                    <div class="benefit-content">
+                        <h3>Tus puntuaciones</h3>
+                        <p>Califica y recuerda lo que ves.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📝</div>
+                    <div class="benefit-content">
+                        <h3>Contribuye con MOVIES DB</h3>
+                        <p>Añade datos que ayuden a millones de fans.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📺</div>
+                    <div class="benefit-content">
+                        <h3>Servicios preferidos</h3>
+                        <p>Modifica tus servicios de streaming preferidos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('login-message');
+
+            messageDiv.className = 'message';
+            messageDiv.textContent = '';
+
+            try {
+                const response = await fetch('../php/auth.php?action=login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                    // ESTA LÍNEA ES LA QUE FALTA:
+                    credentials: 'include'
+                });
+
+                // Verificamos si la respuesta es un JSON válido
+                if (!response.ok) {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = '✅ ¡Login exitoso! Redirigiendo...';
+
+                    // Guardamos en local para acceso rápido
+                    localStorage.setItem('usuario', JSON.stringify(data.usuario));
+
+                    setTimeout(() => {
+                        window.location.href = 'index.php';
+                    }, 1500);
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = '❌ ' + (data.error || 'Error al iniciar sesión');
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = '❌ Error de conexión o servidor';
+                console.error(error);
+            }
+        });
+    </script>
+    <!-- PRIMERO los scripts base -->
+    <script src="../js/modoOscuroClaro.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/favoritos.js"></script>
+    <script src="../js/script.js"></script> <!-- script.js ANTES que formulario.js -->
+
+    <!-- DESPUÉS el formulario -->
+    <script src="../js/formulario.js"></script>
+</body>
+
+</html>

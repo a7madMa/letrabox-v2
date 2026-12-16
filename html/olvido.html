@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - MOVIES DB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/olvido.css">
+</head>
+
+<body>
+
+    <div class="forgot-container">
+        <h2>¿Olvidaste tu clave?</h2>
+        <p>Introduce tu correo electrónico y te enviaremos un enlace para recuperar el acceso a tu cuenta.</p>
+
+        <form id="forgot-password-form">
+            <div class="form-group">
+                <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+            </div>
+            <button type="submit">Enviar enlace</button>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <a href="login.html" class="back-link">← Volver al inicio de sesión</a>
+    </div>
+
+    <script>
+        document.getElementById('forgot-password-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const messageDiv = document.getElementById('message');
+
+            // Reset de estilos del mensaje
+            messageDiv.className = 'message';
+            messageDiv.textContent = 'Procesando...';
+            messageDiv.style.display = 'block';
+
+            try {
+                const response = await fetch('../php/auth.php?action=request_reset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = '✅ Enlace enviado. Revisa tu bandeja de entrada.';
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = '❌ ' + (data.error || 'Ocurrió un error.');
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = '❌ Error de conexión con el servidor.';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px);
+    padding: 20px;
+}
+
+.auth-box {
+    background: linear-gradient(to bottom, #1c1c1c, #292929);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.7);
+    width: 100%;
+    max-width: 400px;
+}
+
+body.light-mode .auth-box {
+    background: linear-gradient(to bottom, #f0f0f0, #ffffff);
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.1);
+}
