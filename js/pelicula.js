@@ -152,9 +152,11 @@ async function cargarDesdeIMDb(imdbId) {
 async function obtenerStreamingProviders(movieId) {
     try {
         const data = await (await fetch(`https://api.themoviedb.org/3/movie/${movieId}/watch/providers?api_key=${TMDB_API_KEY}`)).json();
-        const providers = data.results?.ES || data.results?.US;
+        // Solo España: mostrar plataformas de otro país confunde (no se pueden ver aquí)
+        const providers = data.results?.ES;
         if (!providers) return null;
-        return { flatrate: providers.flatrate || [], rent: providers.rent || [], buy: providers.buy || [], link: providers.link };
+        const gratis = [...(providers.free || []), ...(providers.ads || [])];
+        return { flatrate: providers.flatrate || [], gratis, rent: providers.rent || [], buy: providers.buy || [], link: providers.link };
     } catch { return null; }
 }
 
@@ -477,33 +479,16 @@ function mostrarDetalles(pelicula) {
 
         ${pelicula.providers ? `
             <div class="streaming-section">
-                <h2>📺 Dónde ver</h2>
-                ${pelicula.providers.flatrate.length ? `<h3 style="color:#ffc107;margin-bottom:15px;">📱 Suscripción</h3>
-                    <div class="providers-grid">${pelicula.providers.flatrate.map(p => `
-                        <div class="provider-card" onclick="window.open('${pelicula.providers.link}','_blank')">
-                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='../assets/img/sin-poster.svg'">
-                            <div class="provider-name">${p.provider_name}</div>
-                            <div class="provider-type">Suscripción</div>
-                        </div>`).join('')}</div>` : ''}
-                ${pelicula.providers.rent.length ? `<h3 style="color:#ffc107;margin:25px 0 15px;">💶 Alquilar</h3>
-                    <div class="providers-grid">${pelicula.providers.rent.map(p => `
-                        <div class="provider-card" onclick="window.open('${pelicula.providers.link}','_blank')">
-                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='../assets/img/sin-poster.svg'">
-                            <div class="provider-name">${p.provider_name}</div>
-                            <div class="provider-type">Alquiler</div>
-                        </div>`).join('')}</div>` : ''}
-                ${pelicula.providers.buy.length ? `<h3 style="color:#ffc107;margin:25px 0 15px;">💰 Comprar</h3>
-                    <div class="providers-grid">${pelicula.providers.buy.map(p => `
-                        <div class="provider-card" onclick="window.open('${pelicula.providers.link}','_blank')">
-                            <img src="https://image.tmdb.org/t/p/original${p.logo_path}" alt="${p.provider_name}" class="provider-logo" onerror="this.src='../assets/img/sin-poster.svg'">
-                            <div class="provider-name">${p.provider_name}</div>
-                            <div class="provider-type">Compra</div>
-                        </div>`).join('')}</div>` : ''}
-                <div class="provider-note">ℹ️ Información proporcionada por <a href="${pelicula.providers.link}" target="_blank">JustWatch</a></div>
+                <h2>📺 Dónde ver en España</h2>
+                ${bloquePlataformas('🎁 Gratis', pelicula.providers.gratis, 'Gratis', pelicula.providers.link, true)}
+                ${bloquePlataformas('📱 Incluida en tu suscripción', pelicula.providers.flatrate, 'Suscripción', pelicula.providers.link)}
+                ${bloquePlataformas('💶 Alquilar', pelicula.providers.rent, 'Alquiler', pelicula.providers.link)}
+                ${bloquePlataformas('💰 Comprar', pelicula.providers.buy, 'Compra', pelicula.providers.link)}
+                <div class="provider-note">ℹ️ Información proporcionada por <a href="${escapeHTML(pelicula.providers.link || 'https://www.justwatch.com/es')}" target="_blank" rel="noopener">JustWatch</a></div>
             </div>` : `
             <div class="streaming-section">
-                <h2>📺 Dónde ver</h2>
-                <div class="streaming-empty">No hay información de streaming disponible para esta película</div>
+                <h2>📺 Dónde ver en España</h2>
+                <div class="streaming-empty">Ahora mismo no está en ninguna plataforma de España (ni en suscripción, alquiler o gratis).</div>
             </div>`}
 
         <div class="reviews-section">
@@ -520,6 +505,19 @@ function mostrarDetalles(pelicula) {
 }
 
 /* ─── helpers ─── */
+function bloquePlataformas(titulo, lista, tipo, enlace, primero) {
+    if (!lista || !lista.length) return '';
+    const vistos = new Set();
+    const unicos = lista.filter(p => !vistos.has(p.provider_id) && vistos.add(p.provider_id));
+    return `<h3 style="color:#ffc107;margin:${primero ? '0' : '25px'} 0 15px;">${titulo}</h3>
+        <div class="providers-grid">${unicos.map(p => `
+            <a class="provider-card" href="${escapeHTML(enlace || 'https://www.justwatch.com/es')}" target="_blank" rel="noopener" style="text-decoration:none;">
+                <img src="https://image.tmdb.org/t/p/w92${escapeHTML(p.logo_path)}" alt="${escapeHTML(p.provider_name)}" class="provider-logo" loading="lazy" onerror="this.src='../assets/img/sin-poster.svg'">
+                <div class="provider-name">${escapeHTML(p.provider_name)}</div>
+                <div class="provider-type">${tipo}</div>
+            </a>`).join('')}</div>`;
+}
+
 function getStars(rating) {
     if (!rating || rating === 'N/A') return '☆☆☆☆☆';
     const n = parseFloat(rating);

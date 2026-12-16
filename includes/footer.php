@@ -14,11 +14,11 @@
         <div class="footer-col">
             <h4>Navegación</h4>
             <ul>
-                <li><a href="index.php">Inicio</a></li>
-                <li><a href="cartelera.php">Cartelera</a></li>
-                <li><a href="top250.php">Top 250</a></li>
-                <li><a href="favoritos.php">Mis Favoritos</a></li>
-                <li><a href="perfil.php">Mi Perfil</a></li>
+                <li><a href="reto.php">Reto diario</a></li>
+                <li><a href="grupo.php">Ver en grupo</a></li>
+                <li><a href="resumen.php">Tu año en cine</a></li>
+                <li><a href="importar.php">Importar de Letterboxd</a></li>
+                <li><a href="miniJuego.php">Mini juego</a></li>
             </ul>
         </div>
         <div class="footer-col">

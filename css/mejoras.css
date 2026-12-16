@@ -231,3 +231,99 @@ body.light-mode .hero--portada p {
 .footer-tmdb a {
   color: var(--color-secondary);
 }
+
+/* ── Accesos rápidos del perfil ── */
+.perfil-accesos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.perfil-accesos .btn-hero {
+  padding: 10px 18px;
+  font-size: 0.92em;
+}
+
+body.light-mode .perfil-accesos .btn-hero--secundario {
+  color: #0b2a4a;
+  border-color: #0b2a4a;
+}
+
+/* ── Portada: funciones destacadas ── */
+.funciones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 10px 30px 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.funcion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.funcion:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  background: #1d2733;
+}
+
+.funcion-icono { font-size: 1.8em; }
+.funcion strong { color: var(--text-primary); font-size: 1.05em; }
+.funcion span:last-child { font-size: 0.9em; line-height: 1.45; }
+
+/* ── Portada: por qué MOVIES DB ── */
+.porque {
+  max-width: 1100px;
+  margin: 20px auto 50px;
+  padding: 0 30px;
+  text-align: center;
+}
+
+.porque h2 {
+  font-size: 1.8em;
+  margin-bottom: 22px;
+}
+
+.porque-rejilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.porque-rejilla div {
+  background: linear-gradient(180deg, rgba(0, 120, 215, 0.14), rgba(0, 120, 215, 0.02));
+  border: 1px solid rgba(0, 184, 255, 0.2);
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+
+.porque-rejilla span { font-size: 2em; display: block; margin-bottom: 8px; }
+.porque-rejilla strong { color: var(--text-primary); display: block; margin-bottom: 6px; }
+.porque-rejilla p { color: var(--text-secondary); margin: 0; font-size: 0.92em; }
+
+body.light-mode .funcion { background: #fff; }
+body.light-mode .funcion:hover { background: #eef6ff; }
+body.light-mode .funcion strong,
+body.light-mode .porque-rejilla strong { color: #222; }
+
+@media (max-width: 1000px) {
+  .funciones, .porque-rejilla { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .funciones { grid-template-columns: 1fr; padding: 10px 16px 0; }
+  .porque-rejilla { grid-template-columns: 1fr; }
+  .porque { padding: 0 16px; }
+}

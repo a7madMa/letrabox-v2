@@ -5,16 +5,16 @@ header('Content-Type: application/json; charset=utf-8');
 $TMDB_API_KEY = TMDB_API_KEY;
 
 
-$trendingUrl = "https://api.themoviedb.org/3/trending/movie/week?api_key={$TMDB_API_KEY}&language=es";
+$trendingUrl = TMDB_API_BASE . "/trending/movie/week?api_key={$TMDB_API_KEY}&language=es";
 $trending    = peticionHTTP($trendingUrl);
 
-$popularUrl  = "https://api.themoviedb.org/3/movie/popular?api_key={$TMDB_API_KEY}&language=es&page=1";
+$popularUrl  = TMDB_API_BASE . "/movie/popular?api_key={$TMDB_API_KEY}&language=es&page=1";
 $popular     = peticionHTTP($popularUrl);
 
-$upcomingUrl = "https://api.themoviedb.org/3/movie/upcoming?api_key={$TMDB_API_KEY}&language=es&page=1";
+$upcomingUrl = TMDB_API_BASE . "/movie/upcoming?api_key={$TMDB_API_KEY}&language=es&page=1";
 $upcoming    = peticionHTTP($upcomingUrl);
 
-$topRatedUrl = "https://api.themoviedb.org/3/movie/top_rated?api_key={$TMDB_API_KEY}&language=es&page=1";
+$topRatedUrl = TMDB_API_BASE . "/movie/top_rated?api_key={$TMDB_API_KEY}&language=es&page=1";
 $topRated    = peticionHTTP($topRatedUrl);
 
 function formatearPeliculas($peliculas, $limite = 10) {

@@ -18,7 +18,7 @@ try {
 
     $titulo     = limpiarTexto($data['titulo'] ?? '', 255);
     $puntuacion = max(0, min(10, intval($data['puntuacion'] ?? 0)));
-    $comentario = limpiarTexto($data['comentario'] ?? '', 2000);
+    $comentario = limpiarTexto($data['comentario'] ?? '', 2000) ?: 'Añadida a la colección';
     $poster     = limpiarPoster($data['posterUrl'] ?? '');
     $tmdb_id    = intval($data['id'] ?? $data['tmdb_id'] ?? 0);
 
@@ -30,11 +30,20 @@ try {
     }
 
     // 1. Verificar si este usuario YA tiene esta película
-    $stmt = $conn->prepare("SELECT id FROM peliculas WHERE tmdb_id = ? AND usuario_id = ?");
+    $stmt = $conn->prepare("SELECT id, comentario FROM peliculas WHERE tmdb_id = ? AND usuario_id = ?");
     $stmt->bind_param("ii", $tmdb_id, $usuario_id);
     $stmt->execute();
+    $existente = $stmt->get_result()->fetch_assoc();
 
-    if ($stmt->get_result()->num_rows > 0) {
+    if ($existente) {
+        // Si la fila la creó "favoritos", "por ver" o una reseña, ahora pasa a la colección
+        if (in_array((string) $existente['comentario'], ['', 'Favorito', 'Añadida desde reseña'], true)) {
+            $comentarioFinal = $comentario !== '' ? $comentario : 'Añadida a la colección';
+            $stmt = $conn->prepare("UPDATE peliculas SET comentario = ?, puntuacion = GREATEST(puntuacion, ?) WHERE id = ?");
+            $stmt->bind_param("sii", $comentarioFinal, $puntuacion, $existente['id']);
+            $stmt->execute();
+            responderJSON(['success' => true, 'message' => 'Película añadida a tu colección']);
+        }
         responderJSON(['success' => false, 'error' => 'Ya tienes esta película en tu colección']);
     }
 

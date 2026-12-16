@@ -1,0 +1,77 @@
+/* ===== TU AÑO EN CINE ===== */
+.resumen { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; }
+.resumen-cabecera { text-align: center; margin-bottom: 30px; }
+.resumen-cabecera h1 { font-size: clamp(2em, 5vw, 3em); margin: 10px 0; animation: none; }
+.resumen-cabecera p { color: var(--text-secondary); max-width: 600px; margin: 0 auto 16px; }
+.resumen-selector { color: var(--text-muted); display: inline-flex; gap: 8px; align-items: center; }
+.resumen-selector select {
+  padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-color);
+  background: var(--bg-card); color: var(--text-primary); font-family: inherit; font-size: 1em;
+}
+.resumen-cargando { text-align: center; color: var(--text-muted); padding: 40px; }
+
+.resumen-cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.resumen-cifras div {
+  background: linear-gradient(135deg, rgba(0, 120, 215, 0.25), rgba(0, 184, 255, 0.08));
+  border: 1px solid rgba(0, 184, 255, 0.3); border-radius: 16px; padding: 20px; text-align: center;
+}
+.resumen-cifras strong { display: block; font-size: 2.6em; line-height: 1.1; color: #fff; }
+.resumen-cifras span { color: var(--text-secondary); font-size: 0.9em; }
+
+.resumen-rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+.resumen-bloque {
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px;
+  padding: 18px 20px; margin-bottom: 14px;
+}
+.resumen-rejilla .resumen-bloque { margin-bottom: 0; }
+.resumen-bloque h2 { font-size: 1.05em; margin: 0 0 12px; animation: none; text-shadow: none; text-align: left; color: var(--text-primary); }
+.resumen-bloque ol { margin: 0; padding: 0; list-style: none; counter-reset: top; }
+.resumen-bloque li {
+  display: flex; justify-content: space-between; gap: 10px; padding: 8px 0;
+  border-bottom: 1px solid var(--border-color); counter-increment: top; color: var(--text-secondary);
+}
+.resumen-bloque li:last-child { border-bottom: none; }
+.resumen-bloque li span::before { content: counter(top) ". "; color: var(--color-secondary); font-weight: 700; }
+.resumen-bloque li b { color: var(--text-primary); }
+.resumen-sin { color: var(--text-muted); margin: 0; }
+
+.resumen-meses { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 170px; }
+.resumen-mes { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.resumen-mes-barra {
+  width: 100%; min-height: 3px; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--color-secondary), var(--color-primary));
+  display: flex; justify-content: center;
+}
+.resumen-mes-barra span { font-size: 0.75em; color: #fff; margin-top: 2px; }
+.resumen-mes small { color: var(--text-muted); font-size: 0.72em; margin-top: 4px; }
+
+.resumen-posters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.resumen-posters a { text-decoration: none; color: var(--text-secondary); font-size: 0.85em; }
+.resumen-posters img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 6px; }
+
+.resumen-compartir { text-align: center; }
+.resumen-compartir p { color: var(--text-muted); }
+.resumen-compartir canvas {
+  width: 100%; max-width: 300px; height: auto; border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); margin: 10px auto 18px; display: block;
+}
+.resumen-acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+.resumen-vacio {
+  text-align: center; background: var(--bg-card); border: 1px dashed var(--border-color);
+  border-radius: 16px; padding: 36px 24px; color: var(--text-secondary);
+}
+.resumen-vacio a { color: var(--color-secondary); }
+.resumen-vacio .btn-hero { color: #fff; }
+.resumen-vacio-titulo { font-size: 1.3em; font-weight: 700; color: var(--text-primary); }
+
+body.light-mode .resumen-bloque, body.light-mode .resumen-vacio { background: #fff; }
+body.light-mode .resumen-bloque h2, body.light-mode .resumen-bloque li b { color: #222; }
+body.light-mode .resumen-cifras strong { color: #0b2a4a; }
+
+@media (max-width: 700px) {
+  .resumen-cifras { grid-template-columns: repeat(2, 1fr); }
+  .resumen-rejilla { grid-template-columns: 1fr; }
+  .resumen-posters { grid-template-columns: repeat(3, 1fr); }
+  .resumen-meses { gap: 3px; }
+}

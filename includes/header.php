@@ -32,11 +32,11 @@
             <li><a href="index.php" class="nav-link">🏠 Inicio</a></li>
             <li><a href="cartelera.php" class="nav-link">🎬 Cartelera</a></li>
             <li><a href="top250.php" class="nav-link">⭐ Top 250</a></li>
+            <li><a href="reto.php" class="nav-link">🎯 Reto diario</a></li>
+            <li><a href="grupo.php" class="nav-link">👥 Ver en grupo</a></li>
             <li><a href="favoritos.php" class="nav-link">❤️ Favoritos</a></li>
             <li><a href="watchlist.php" class="nav-link">⏰ Por ver</a></li>
-            <li><a href="miniJuego.php" class="nav-link">🎮 Mini Juego</a></li>
             <li><a href="perfil.php" class="nav-link">👤 Perfil</a></li>
-            <li><a href="contacto.php" class="nav-link">📬 Contacto</a></li>
         </ul>
     </div>
 </nav>

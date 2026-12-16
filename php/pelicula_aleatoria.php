@@ -6,7 +6,7 @@ header('Content-Type: application/json; charset=utf-8');
 $opciones  = ['popular', 'top_rated', 'upcoming'];
 $categoria = $opciones[array_rand($opciones)];
 
-$data = peticionHTTP("https://api.themoviedb.org/3/movie/{$categoria}?api_key=" . TMDB_API_KEY . "&language=es&page=" . rand(1, 5));
+$data = peticionHTTP(TMDB_API_BASE . "/movie/{$categoria}?api_key=" . TMDB_API_KEY . "&language=es&page=" . rand(1, 5));
 
 if (empty($data['results'])) {
     responderJSON(['success' => false]);

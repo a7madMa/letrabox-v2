@@ -16,6 +16,11 @@ if (!file_exists($archivoLocal)) {
 
 require_once $archivoLocal;
 
+// Dirección de la API de TMDB (se puede cambiar en config.local.php para hacer pruebas)
+if (!defined('TMDB_API_BASE')) {
+    define('TMDB_API_BASE', 'https://api.themoviedb.org/3');
+}
+
 if (!defined('APP_DEBUG')) {
     define('APP_DEBUG', false);
 }

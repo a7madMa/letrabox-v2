@@ -9,6 +9,16 @@
 
 ---
 
+## 🆕 Lo nuevo
+
+- **🎯 Reto diario "Cine a Ciegas"**: una película al día, la misma para todos, y un resultado para compartir.
+- **👥 Ver en grupo**: salas con enlace para votar desde el móvil y encontrar la película que os guste a todos.
+- **📅 Tu año en cine**: estadísticas gratis todo el año e imagen para stories.
+- **🔄 Importar desde Letterboxd** y **exportar** tus datos en CSV.
+- **🇪🇸 Dónde ver en España**, con plataformas gratuitas incluidas.
+
+Más detalles en [CAMBIOS.md](CAMBIOS.md).
+
 ## ✨ Características Principales
 
 ### 🎯 **Gestión de Películas**

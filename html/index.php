@@ -20,6 +20,29 @@
       <a href="#" class="hero-destacada" id="hero-destacada" hidden>🔥 En tendencia: <strong id="hero-destacada-titulo"></strong> →</a>
     </section>
 
+    <section class="funciones" aria-label="Qué puedes hacer">
+      <a class="funcion" href="reto.php">
+        <span class="funcion-icono">🎯</span>
+        <strong>Reto diario</strong>
+        <span>Adivina la película del día con la sinopsis y comparte tu resultado.</span>
+      </a>
+      <a class="funcion" href="grupo.php">
+        <span class="funcion-icono">👥</span>
+        <strong>Ver en grupo</strong>
+        <span>Manda un enlace, votad desde el móvil y que gane la que os guste a todos.</span>
+      </a>
+      <a class="funcion" href="resumen.php">
+        <span class="funcion-icono">📅</span>
+        <strong>Tu año en cine</strong>
+        <span>Tus estadísticas todo el año, gratis, con imagen para stories.</span>
+      </a>
+      <a class="funcion" href="importar.php">
+        <span class="funcion-icono">🔄</span>
+        <strong>¿Vienes de Letterboxd?</strong>
+        <span>Trae tu historial, tus notas y tus reseñas en un minuto.</span>
+      </a>
+    </section>
+
     <section class="featured-section">
       <div id="trending-carrusel" class="carousel-container">
         <div class="carousel-header">
@@ -72,6 +95,16 @@
             <button class="btn-otra" onclick="mostrarSorpresa()">🎲 Otra</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="porque" aria-labelledby="porque-titulo">
+      <h2 id="porque-titulo">¿Por qué MOVIES DB?</h2>
+      <div class="porque-rejilla">
+        <div><span>🚫</span><strong>Sin anuncios</strong><p>Ni banners ni vídeos que saltan. Solo cine.</p></div>
+        <div><span>🇪🇸</span><strong>En español de verdad</strong><p>Toda la web en castellano y "Dónde ver" con las plataformas de España.</p></div>
+        <div><span>🔓</span><strong>Tus datos son tuyos</strong><p>Importa desde Letterboxd y exporta todo cuando quieras, en un clic.</p></div>
+        <div><span>🏝️</span><strong>Independiente</strong><p>Hecha en Mallorca por un cinéfilo, no por una gran empresa.</p></div>
       </div>
     </section>
 

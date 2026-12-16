@@ -7,7 +7,7 @@ $TMDB_API_KEY = TMDB_API_KEY;
 
 $pagina = max(1, min(500, intval($_GET['pagina'] ?? 1)));
 
-$url  = "https://api.themoviedb.org/3/movie/top_rated?api_key={$TMDB_API_KEY}&language=es&page={$pagina}";
+$url  = TMDB_API_BASE . "/movie/top_rated?api_key={$TMDB_API_KEY}&language=es&page={$pagina}";
 $data = peticionHTTP($url);
 
 $peliculas = [];

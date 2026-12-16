@@ -59,6 +59,11 @@
                             <span class="stat-label">Siguiendo</span>
                         </div>
                     </div>
+
+                    <div class="perfil-accesos">
+                        <a href="resumen.php" class="btn-hero btn-hero--principal">📅 Mi año en cine</a>
+                        <a href="importar.php" class="btn-hero btn-hero--secundario">🔄 Importar / exportar</a>
+                    </div>
                 </div>
             </div>
 

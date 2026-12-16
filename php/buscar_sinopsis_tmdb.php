@@ -16,13 +16,13 @@ if (!$titulo) {
 
 // 1. Buscar la película en TMDB (en español)
 $query = urlencode($titulo . ' ' . $ano);
-$searchUrl = "https://api.themoviedb.org/3/search/movie?api_key={$TMDB_API_KEY}&query={$query}&language=es";
+$searchUrl = TMDB_API_BASE . "/search/movie?api_key={$TMDB_API_KEY}&query={$query}&language=es";
 $searchData = peticionHTTP($searchUrl);
 
 if (!isset($searchData['results'][0])) {
     // Si no encuentra con año, buscar solo por título
     $query = urlencode($titulo);
-    $searchUrl = "https://api.themoviedb.org/3/search/movie?api_key={$TMDB_API_KEY}&query={$query}&language=es";
+    $searchUrl = TMDB_API_BASE . "/search/movie?api_key={$TMDB_API_KEY}&query={$query}&language=es";
     $searchData = peticionHTTP($searchUrl);
 
     if (!isset($searchData['results'][0])) {
@@ -34,7 +34,7 @@ if (!isset($searchData['results'][0])) {
 $movieId = $searchData['results'][0]['id'];
 
 // 2. Obtener detalles de la película en español
-$detailsUrl = "https://api.themoviedb.org/3/movie/{$movieId}?api_key={$TMDB_API_KEY}&language=es";
+$detailsUrl = TMDB_API_BASE . "/movie/{$movieId}?api_key={$TMDB_API_KEY}&language=es";
 $detailsData = peticionHTTP($detailsUrl);
 
 // 3. Devolver la sinopsis en español

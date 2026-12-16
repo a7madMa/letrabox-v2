@@ -51,3 +51,16 @@ El repositorio original `a7madMa/letrabox` no se ha tocado. Esta versión parte 
 - **SEO:** favicon, descripciones, etiquetas Open Graph (vista previa al compartir en WhatsApp o redes), `robots.txt` y `sitemap.php`.
 - `auth.js` se cargaba dos veces en cada página y registraba los eventos repetidos.
 - El año del copyright se actualiza solo.
+
+## 🚀 Tercera ronda: razones para usar MOVIES DB en vez de Letterboxd o IMDb
+- **🎯 Reto diario "Cine a Ciegas"** (`html/reto.php`): la misma película para todos cada día. Empiezas con la sinopsis (sin el título) y cada fallo te da otra pista: año y género, director, protagonistas, la primera letra y un fotograma. Tienes 6 intentos, tu racha y tus estadísticas se guardan si tienes cuenta, y el botón "Compartir" copia el resultado con cuadraditos para WhatsApp o redes. La solución se queda en el servidor, así que no se puede hacer trampa mirando el código.
+- **👥 Ver en grupo** (`html/grupo.php`): creas una sala (con género y plataforma de España opcionales), mandas el enlace y cada persona vota sí o no desde su móvil, deslizando la tarjeta o con botones. Cuando a todos os gusta la misma película hay *match*. No hace falta cuenta ni instalar nada. Las salas caducan a los 2 días.
+- **📅 Tu año en cine** (`html/resumen.php`): películas vistas, horas, reseñas, nota media, géneros, directores, actores, décadas, un gráfico por meses y tus mejor valoradas. Además genera una imagen de 1080×1920 para stories que puedes compartir o descargar. Es gratis y está disponible todo el año.
+- **🔄 Importar de Letterboxd** (`html/importar.php`): subes el `.zip` que da Letterboxd tal cual. Se lee en el navegador y se importan las vistas con su fecha real, las notas, las reseñas y la lista de pendientes. Al final te enseña las películas que no ha encontrado en TMDB.
+- **⬇ Exportar tus datos** en CSV compatible con Letterboxd y Excel: vistas con reseñas, favoritas y pendientes.
+- **🇪🇸 Dónde ver en España:** solo plataformas españolas (antes, si no había datos de España, salían las de EE. UU.), y una sección nueva de plataformas **gratis**.
+- **Portada:** tarjetas con las funciones nuevas y una sección "¿Por qué MOVIES DB?" (sin anuncios, en español, tus datos son tuyos, independiente).
+- **Menú:** se añaden "Reto diario" y "Ver en grupo". Mini juego y Contacto pasan al pie de página.
+- **Perfil:** botones a "Mi año en cine" e "Importar / exportar".
+- **Arreglo:** si una película estaba en favoritos o en "Por ver", ya se puede añadir a la colección (antes decía "ya la tienes").
+- Las tablas nuevas se crean solas (`php/tablas_nuevas.php`), así que no hace falta reimportar la base de datos. También están en `database.sql`.
