@@ -128,6 +128,23 @@
 - Apache (o XAMPP / MAMP / LAMP en local)
 - Conexión a internet (para las APIs)
 
+### **Probar en tu ordenador con Docker (la forma más rápida)**
+
+Solo necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/a7madMa/letrabox-v2.git
+cd letrabox-v2
+cp .env.example .env        # en Windows: copy .env.example .env
+# Abre .env y pon tu TMDB_API_KEY
+docker compose up -d --build
+```
+
+- Web: http://localhost:8080
+- phpMyAdmin: http://localhost:8081
+- La base de datos se crea sola con `database.sql`
+- Para pararlo: `docker compose down` (con `down -v` también borras los datos)
+
 ### **Instalación en local**
 
 1. **Clona el repositorio**
