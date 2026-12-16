@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /php/
+Disallow: /config/
+Disallow: /vendor/
+Disallow: /assets/avatares/

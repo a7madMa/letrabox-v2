@@ -17,12 +17,13 @@ async function _initCarruselKey() {
 document.addEventListener('DOMContentLoaded', async function () {
     await _initCarruselKey();
     try {
-        await Promise.all([
+        const [tendencias] = await Promise.all([
             cargarCarrusel('trending/movie/week', 'trending-carousel'),
             cargarCarrusel('movie/popular',       'popular-carousel'),
             cargarCarrusel('movie/top_rated',     'top-carousel'),
             cargarCarrusel('movie/upcoming',      'upcoming-carousel'),
         ]);
+        prepararPortada(tendencias);
     } catch (error) {
         console.error('Error cargando carruseles:', error);
     }
@@ -39,6 +40,38 @@ async function cargarCarrusel(endpoint, carouselId) {
 
     const peliculas = [...(data1.results || []), ...(data2.results || [])];
     carousel.innerHTML = crearItemsCarrusel(peliculas);
+    return peliculas;
+}
+
+// Pone de fondo de la portada la película más en tendencia
+function prepararPortada(peliculas) {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+
+    // Botón según si hay sesión iniciada
+    const cta = document.getElementById('hero-cta');
+    if (cta && localStorage.getItem('usuario')) {
+        cta.href = 'watchlist.php';
+        cta.textContent = '⏰ Mi lista de pendientes';
+    }
+
+    const destacada = (peliculas || []).find(p => p.backdrop_path);
+    if (!destacada) return;
+
+    const img = new Image();
+    img.onload = () => {
+        hero.style.setProperty('--hero-fondo', `url("${img.src}")`);
+        hero.classList.add('hero--con-fondo');
+    };
+    img.src = `https://image.tmdb.org/t/p/w1280${destacada.backdrop_path}`;
+
+    const enlace = document.getElementById('hero-destacada');
+    const titulo = document.getElementById('hero-destacada-titulo');
+    if (enlace && titulo) {
+        titulo.textContent = destacada.title;
+        enlace.href = `pelicula.html?id=${encodeURIComponent(destacada.id)}`;
+        enlace.hidden = false;
+    }
 }
 
 function crearItemsCarrusel(peliculas) {

@@ -40,3 +40,14 @@ El repositorio original `a7madMa/letrabox` no se ha tocado. Esta versión parte 
 ## 🗑️ Eliminado
 - `php/procesar_formulario.php`: no se usaba y permitía meter cabeceras en el correo.
 - `php/buscar_fotos_tmdb.php`: era una copia exacta de `buscar_trailer.php` y no se usaba.
+
+## 🎨 Segunda ronda: imagen y lanzamiento
+- **Portada nueva:** se pone de fondo la película más en tendencia de la semana, con dos botones claros: "No sé qué ver" y "Crear cuenta gratis" (o "Mi lista de pendientes" si ya has iniciado sesión). El botón arcoíris que estaba escondido al final de la página ya no está.
+- **Cifras reales en el pie:** antes ponía "+5.000 usuarios" y "+50.000 valoraciones", que eran inventados. Ahora salen los números reales de la base de datos (`php/obtener_estadisticas.php`).
+- **Atribución de TMDB** en el pie de página. Las condiciones de uso de la API de TMDB la exigen.
+- **Tráiler:** se busca también en inglés si no hay tráiler en español (antes muchas películas se quedaban sin tráiler). Si no hay ninguno, sale un botón para buscarlo en YouTube en vez de un reproductor roto.
+- **Ficha de película:** el título de la pestaña del navegador es el de la película (mejor para Google y para compartir enlaces), y la cabecera muestra tu nombre de usuario.
+- **Reseñas:** si una película aún no tiene ninguna, sale "–" en lugar de "0.0".
+- **SEO:** favicon, descripciones, etiquetas Open Graph (vista previa al compartir en WhatsApp o redes), `robots.txt` y `sitemap.php`.
+- `auth.js` se cargaba dos veces en cada página y registraba los eventos repetidos.
+- El año del copyright se actualiza solo.

@@ -28,6 +28,10 @@ function actualizarUISegunLogin(usuario = null) {
     }
 }
 
+// El archivo se incluye en la página y en el footer: los eventos solo se registran una vez
+if (!window.__authInicializado) {
+window.__authInicializado = true;
+
 // Lógica del botón LOGOUT corregida
 document.getElementById('logout-btn')?.addEventListener('click', async (e) => {
     e.preventDefault();
@@ -95,3 +99,5 @@ document.getElementById('login')?.addEventListener('submit', async (e) => {
         console.error(error);
     }
 });
+
+}

@@ -47,7 +47,7 @@ async function cargarDetalles(movieId) {
 
 async function cargarDesdeTMDB(movieId) {
     try {
-        const tmdbUrl  = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${TMDB_API_KEY}&language=es&append_to_response=credits,images,videos`;
+        const tmdbUrl  = `https://api.themoviedb.org/3/movie/${movieId}?api_key=${TMDB_API_KEY}&language=es&append_to_response=credits,images,videos&include_video_language=es,en,null&include_image_language=null,es,en`;
         const tmdbResp = await fetch(tmdbUrl);
         if (!tmdbResp.ok) throw new Error('Error en TMDB: ' + tmdbResp.status);
         const tmdbData = await tmdbResp.json();
@@ -66,9 +66,13 @@ async function cargarDesdeTMDB(movieId) {
             peliculasSimilares = sim.results || [];
         } catch (_) {}
 
-        let trailerUrl = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(tmdbData.title + ' trailer')}`;
+        let trailerUrl = null;
         if (tmdbData.videos?.results) {
-            const t = tmdbData.videos.results.find(v => v.type === 'Trailer' && v.site === 'YouTube');
+            // Prioridad: tráiler en español, luego cualquier tráiler, luego teaser
+            const videos = tmdbData.videos.results.filter(v => v.site === 'YouTube');
+            const t = videos.find(v => v.type === 'Trailer' && v.iso_639_1 === 'es')
+                   || videos.find(v => v.type === 'Trailer')
+                   || videos.find(v => v.type === 'Teaser');
             if (t) trailerUrl = `https://www.youtube.com/embed/${t.key}`;
         }
 
@@ -110,7 +114,7 @@ async function cargarDesdeTMDB(movieId) {
 async function cargarDesdeIMDb(imdbId) {
     try {
         const omdbData = await (await fetch(`https://www.omdbapi.com/?i=${imdbId}&apikey=${API_KEY}&plot=full`)).json();
-        let trailerUrl = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(omdbData.Title + ' trailer')}`;
+        let trailerUrl = null;
         let castList = [];
 
         try {
@@ -179,7 +183,7 @@ async function cargarReviews(peliculaId, pagina = 1) {
             statsDiv.innerHTML = `
                 <div class="reviews-stats-inner">
                     <div class="reviews-score">
-                        <span class="reviews-score-value">${media.toFixed(1)}</span>
+                        <span class="reviews-score-value">${data.total > 0 ? media.toFixed(1) : '–'}</span>
                         <span class="reviews-score-max">/10</span>
                     </div>
                     <div class="reviews-score-right">
@@ -373,6 +377,15 @@ async function guardarReview(event, peliculaId) {
 
 function mostrarDetalles(pelicula) {
     window.peliculaActual = pelicula;
+    document.title = `${pelicula.titulo} (${pelicula.year}) - MOVIES DB`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && pelicula.sinopsis) metaDesc.setAttribute('content', pelicula.sinopsis.substring(0, 155));
+
+    // Si TMDB no tiene tráiler, se ofrece buscarlo en YouTube (el reproductor de búsqueda ya no existe)
+    const busquedaYoutube = `https://www.youtube.com/results?search_query=${encodeURIComponent(pelicula.titulo + ' ' + pelicula.year + ' tráiler')}`;
+    const trailerHTML = pelicula.trailerUrl
+        ? `<div class="trailer-container"><iframe src="${pelicula.trailerUrl}" title="Tráiler de ${escapeHTML(pelicula.titulo)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+        : `<div class="trailer-vacio"><p>No hay tráiler disponible en TMDB para esta película.</p><a class="btn-hero btn-hero--secundario" href="${busquedaYoutube}" target="_blank" rel="noopener">▶ Buscar el tráiler en YouTube</a></div>`;
     document.getElementById('loading').style.display = 'none';
     const contentDiv = document.getElementById('movie-content');
     contentDiv.style.display = 'block';
@@ -406,7 +419,7 @@ function mostrarDetalles(pelicula) {
 
         <div class="trailer-section">
             <h2>▶️ TRAILER</h2>
-            <div class="trailer-container"><iframe src="${pelicula.trailerUrl}" allowfullscreen></iframe></div>
+            ${trailerHTML}
         </div>
 
         <div class="sinopsis-section">

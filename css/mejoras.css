@@ -1,0 +1,233 @@
+/* ============================================================
+   MEJORAS VISUALES (portada, tráiler, pie de página)
+   Se carga después de styles.css
+   ============================================================ */
+
+/* ── Portada (hero) con la película en tendencia de fondo ── */
+.hero--portada {
+  position: relative;
+  overflow: hidden;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding: 70px 6vw;
+  background: linear-gradient(135deg, #000428, #004e92);
+  isolation: isolate;
+}
+
+.hero--portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--hero-fondo, none);
+  background-size: cover;
+  background-position: center 25%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.8s ease, transform 6s ease;
+}
+
+.hero--portada.hero--con-fondo::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero--portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 18, 0.95) 0%, rgba(8, 10, 18, 0.75) 45%, rgba(8, 10, 18, 0.25) 100%),
+    linear-gradient(0deg, var(--bg-dark) 0%, transparent 35%);
+}
+
+.hero-contenido {
+  max-width: 640px;
+}
+
+.hero-etiqueta {
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  background: rgba(0, 184, 255, 0.12);
+  border: 1px solid rgba(0, 184, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero--portada h1 {
+  text-align: left;
+  font-size: clamp(2.1em, 5vw, 3.4em);
+  line-height: 1.1;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+  animation: none;
+}
+
+.hero--portada p {
+  margin: 0 0 28px;
+  max-width: 560px;
+  color: #d6dbe4;
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 1em;
+  font-weight: 700;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-hero:hover {
+  transform: translateY(-2px);
+}
+
+.btn-hero:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.btn-hero--principal {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 120, 215, 0.45);
+}
+
+.btn-hero--principal:hover {
+  box-shadow: 0 12px 30px rgba(0, 120, 215, 0.6);
+}
+
+.btn-hero--secundario {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.btn-hero--secundario:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+}
+
+.hero-destacada {
+  position: absolute;
+  right: 6vw;
+  bottom: 28px;
+  color: #e8ecf3;
+  font-size: 0.9em;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.2s ease;
+}
+
+.hero-destacada:hover {
+  background: rgba(0, 120, 215, 0.6);
+}
+
+.hero-destacada[hidden] {
+  display: none;
+}
+
+/* Modo claro: el texto de la portada sigue siendo blanco sobre la imagen */
+body.light-mode .hero--portada h1,
+body.light-mode .hero--portada p {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .hero--portada {
+    min-height: 380px;
+    padding: 48px 20px 80px;
+  }
+
+  .hero--portada::after {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 18, 0.55) 0%, rgba(8, 10, 18, 0.92) 70%),
+      linear-gradient(0deg, var(--bg-dark) 0%, transparent 30%);
+  }
+
+  .hero-contenido,
+  .hero--portada h1,
+  .hero--portada p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-acciones {
+    width: 100%;
+  }
+
+  .btn-hero {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .hero-destacada {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--portada::before,
+  .btn-hero {
+    transition: none;
+  }
+}
+
+/* ── Tráiler no disponible ── */
+.trailer-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 50px 20px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Pie de página: atribución de TMDB ── */
+.footer-tmdb {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+  font-size: 0.78em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-tmdb a {
+  color: var(--color-secondary);
+}

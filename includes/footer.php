@@ -35,32 +35,33 @@
             <h4>La plataforma</h4>
             <div class="footer-stats">
                 <div class="footer-stat-item">
-                    <div class="footer-stat-icon">🎬</div>
+                    <div class="footer-stat-icon">👥</div>
                     <div class="footer-stat-text">
-                        <span class="footer-stat-value">+10.000</span>
-                        <span class="footer-stat-label">Películas en catálogo</span>
+                        <span class="footer-stat-value" data-estadistica="usuarios">–</span>
+                        <span class="footer-stat-label">Usuarios registrados</span>
                     </div>
                 </div>
                 <div class="footer-stat-item">
-                    <div class="footer-stat-icon">👥</div>
+                    <div class="footer-stat-icon">🎬</div>
                     <div class="footer-stat-text">
-                        <span class="footer-stat-value">+5.000</span>
-                        <span class="footer-stat-label">Usuarios registrados</span>
+                        <span class="footer-stat-value" data-estadistica="guardadas">–</span>
+                        <span class="footer-stat-label">Películas guardadas</span>
                     </div>
                 </div>
                 <div class="footer-stat-item">
                     <div class="footer-stat-icon">⭐</div>
                     <div class="footer-stat-text">
-                        <span class="footer-stat-value">+50.000</span>
-                        <span class="footer-stat-label">Valoraciones</span>
+                        <span class="footer-stat-value" data-estadistica="resenas">–</span>
+                        <span class="footer-stat-label">Reseñas escritas</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <div class="footer-divider"></div>
+    <p class="footer-tmdb">Datos e imágenes de películas proporcionados por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.</p>
     <div class="footer-bottom">
-        <p class="footer-copyright">© 2025 <span>MOVIES DB</span> — Todos los derechos reservados</p>
+        <p class="footer-copyright">© <?= date('Y') ?> <span>MOVIES DB</span> — Todos los derechos reservados</p>
         <div class="footer-bottom-links">
             <a href="terminos-y-condiciones.php">Términos</a>
             <a href="politica-privacidad.php">Privacidad</a>
@@ -72,4 +73,5 @@
 
 <script src="../js/modoOscuroClaro.js"></script>
 <script src="../js/auth.js"></script>
+<script src="../js/footer.js"></script>
 <script src="../js/autocompletado.js"></script>

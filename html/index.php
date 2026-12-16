@@ -7,9 +7,17 @@
   <?php include '../includes/header.php'; ?>
 
   <main>
-    <section class="hero">
-      <h1>Tu colección de películas personal</h1>
-      <p>Descubre, guarda y organiza tus películas favoritas. Crea tu propia biblioteca cinematográfica.</p>
+    <section class="hero hero--portada" id="hero">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta">🎬 Tu diario de cine</span>
+        <h1>Tu colección de películas personal</h1>
+        <p>Descubre qué ver esta noche, guarda tus favoritas, apunta las pendientes y comparte tus reseñas con otros cinéfilos.</p>
+        <div class="hero-acciones">
+          <button type="button" class="btn-hero btn-hero--principal" onclick="mostrarSorpresa()">🎲 No sé qué ver</button>
+          <a href="registro.html" class="btn-hero btn-hero--secundario" id="hero-cta">Crear cuenta gratis</a>
+        </div>
+      </div>
+      <a href="#" class="hero-destacada" id="hero-destacada" hidden>🔥 En tendencia: <strong id="hero-destacada-titulo"></strong> →</a>
     </section>
 
     <section class="featured-section">
@@ -51,10 +59,6 @@
         <div class="carousel" id="upcoming-carousel"></div>
         <div class="carousel-nav prev" onclick="desplazarCarrusel('upcoming-carousel', -300)">‹</div>
         <div class="carousel-nav next" onclick="desplazarCarrusel('upcoming-carousel', 300)">›</div>
-      </div>
-
-      <div style="text-align: center; margin: 30px 0;">
-        <button id="btn-sorpresa" class="btn-sorpresa" onclick="mostrarSorpresa()">🎲 NO SÉ QUÉ VER</button>
       </div>
 
       <div id="modal-sorpresa" class="modal-sorpresa" style="display: none;">
